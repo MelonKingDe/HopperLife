@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.HopperLife" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/hopper_green</item>
+        <item name="android:statusBarColor">@color/hopper_green</item>
+        <item name="android:navigationBarColor">@color/hopper_green</item>
+    </style>
+</resources>

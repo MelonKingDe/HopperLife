@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'de.hopperlife.game'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'de.hopperlife.game'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        hopper {
+            storeFile file('hopperlife.keystore')
+            storePassword 'hopperlife'
+            keyAlias 'hopperlife'
+            keyPassword 'hopperlife'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.hopper
+        }
+        debug {
+            signingConfig signingConfigs.hopper
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>HopperLife</title>
+<meta name="claude:search" content="HopperLife ist ein umfangreiches Groundhopping-Handyspiel: Man startet als Level-0-Futbology-User und reist zu über 50 Stadien in Deutschland, Europa und der Welt, bis man mit Level 20 ultimativer Groundhopper mit Bierbauch, Kutte und Klobasa-Resten im Gesicht ist. Zugausfälle, Hopperkasse, verfeindete Fans, ausverkaufte Spiele, zwei Minispiele, Erfolge und eine Hopper-Rangliste. Flutlicht-Optik in Rasengrün mit detaillierter Comic-Figur, die sich mit jedem Level verändert.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22fv%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2293%22/%3E%3C/clipPath%3E%3C/defs%3E%0A%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2296%22%20fill%3D%22%23123f2b%22/%3E%0A%3Cg%20clip-path%3D%22url%28%23fv%29%22%3E%0A%3Cpath%20d%3D%22M30%200%20L52%200%20L110%20200%20L-40%20200%20Z%22%20fill%3D%22%23fff8c9%22%20opacity%3D%22.08%22/%3E%0A%3Cpath%20d%3D%22M148%200%20L170%200%20L240%20200%20L90%20200%20Z%22%20fill%3D%22%23fff8c9%22%20opacity%3D%22.08%22/%3E%0A%3Cpath%20d%3D%22M0%20150%20H200%20V200%20H0%20Z%22%20fill%3D%22%231f6b43%22/%3E%0A%3Cpath%20d%3D%22M0%20150%20H200%22%20stroke%3D%22%23f4f1e6%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%222%22/%3E%0A%3Cellipse%20cx%3D%22100%22%20cy%3D%22200%22%20rx%3D%2280%22%20ry%3D%2264%22%20fill%3D%22%23ff5a36%22/%3E%0A%3Cellipse%20cx%3D%22124%22%20cy%3D%22206%22%20rx%3D%2240%22%20ry%3D%2256%22%20fill%3D%22%23000%22%20opacity%3D%22.12%22/%3E%0A%3Ctext%20x%3D%22100%22%20y%3D%22196%22%20font-family%3D%22Lilita%20One%2C%20Rubik%2C%20sans-serif%22%20font-size%3D%2234%22%20text-anchor%3D%22middle%22%20fill%3D%22%23ffd84d%22%3E12%3C/text%3E%0A%3Crect%20x%3D%2256%22%20y%3D%22126%22%20width%3D%2288%22%20height%3D%2217%22%20rx%3D%228.5%22%20fill%3D%22%23ffd84d%22/%3E%0A%3Cpath%20d%3D%22M68%20126%20v17%20M82%20126%20v17%20M96%20126%20v17%20M110%20126%20v17%20M124%20126%20v17%20M138%20126%20v17%22%20stroke%3D%22%23ff5a36%22%20stroke-width%3D%225%22/%3E%0A%3Cg%20transform%3D%22rotate%2812%20118%20140%29%22%3E%3Crect%20x%3D%22110%22%20y%3D%22138%22%20width%3D%2216%22%20height%3D%2240%22%20rx%3D%223%22%20fill%3D%22%23ffd84d%22/%3E%3Crect%20x%3D%22110%22%20y%3D%22150%22%20width%3D%2216%22%20height%3D%226%22%20fill%3D%22%23ff5a36%22/%3E%3Crect%20x%3D%22110%22%20y%3D%22164%22%20width%3D%2216%22%20height%3D%226%22%20fill%3D%22%23ff5a36%22/%3E%3C/g%3E%0A%3Cellipse%20cx%3D%2258%22%20cy%3D%2296%22%20rx%3D%227%22%20ry%3D%2210%22%20fill%3D%22%23d49a5e%22/%3E%0A%3Cellipse%20cx%3D%22142%22%20cy%3D%2296%22%20rx%3D%227%22%20ry%3D%2210%22%20fill%3D%22%23d49a5e%22/%3E%0A%3Cpath%20d%3D%22M76%20124%20Q100%20140%20124%20124%20Q100%20134%2076%20124%20Z%22%20fill%3D%22%23d49a5e%22/%3E%0A%3Cellipse%20cx%3D%22100%22%20cy%3D%2292%22%20rx%3D%2242%22%20ry%3D%2241%22%20fill%3D%22%23f2c48d%22/%3E%0A%3Cpath%20d%3D%22M60%20100%20Q62%20132%20100%20134%20Q138%20132%20140%20100%20Q132%20122%20100%20124%20Q68%20122%2060%20100%20Z%22%20fill%3D%22%235a3a22%22%20opacity%3D%22.22%22/%3E%0A%3Cellipse%20cx%3D%2276%22%20cy%3D%22106%22%20rx%3D%228%22%20ry%3D%225%22%20fill%3D%22%23ff7b6b%22%20opacity%3D%22.55%22/%3E%0A%3Cellipse%20cx%3D%22124%22%20cy%3D%22106%22%20rx%3D%228%22%20ry%3D%225%22%20fill%3D%22%23ff7b6b%22%20opacity%3D%22.55%22/%3E%0A%3Cpath%20d%3D%22M77%2089%20Q86%2081%2095%2089%20M105%2089%20Q114%2081%20123%2089%22%20stroke%3D%22%233b2a1a%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cpath%20d%3D%22M74%2076%20Q85%2070%2096%2076%20M104%2076%20Q115%2070%20126%2076%22%20stroke%3D%22%234a3020%22%20stroke-width%3D%225%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%3Cellipse%20cx%3D%22100%22%20cy%3D%22101%22%20rx%3D%228%22%20ry%3D%226.5%22%20fill%3D%22%23d49a5e%22/%3E%0A%3Cellipse%20cx%3D%22100%22%20cy%3D%22102%22%20rx%3D%225.5%22%20ry%3D%224.5%22%20fill%3D%22%23e0605a%22%20opacity%3D%22.55%22/%3E%0A%3Cpath%20d%3D%22M82%20112%20Q100%20130%20116%20112%20Z%22%20fill%3D%22%237a1f12%22/%3E%0A%3Cpath%20d%3D%22M85%20112%20H114%20V115%20Q100%20118%2085%20115%20Z%22%20fill%3D%22%23fff%22/%3E%0A%3Cg%20transform%3D%22rotate%28-18%20114%20116%29%22%3E%3Crect%20x%3D%22110%22%20y%3D%22110%22%20width%3D%2250%22%20height%3D%2213%22%20rx%3D%226.5%22%20fill%3D%22%238b4513%22/%3E%3Cpath%20d%3D%22M118%20116.5%20l5%20-3%205%203%205%20-3%205%203%205%20-3%205%203%205%20-3%22%20stroke%3D%22%23ffd84d%22%20stroke-width%3D%222.2%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Cellipse%20cx%3D%22156%22%20cy%3D%22116.5%22%20rx%3D%223%22%20ry%3D%225%22%20fill%3D%22%235b2c0e%22/%3E%3C/g%3E%0A%3Ccircle%20cx%3D%2279%22%20cy%3D%22117%22%20r%3D%223.2%22%20fill%3D%22%23e3b505%22/%3E%0A%3Ccircle%20cx%3D%2288%22%20cy%3D%22124%22%20r%3D%222.4%22%20fill%3D%22%23b71c1c%22/%3E%0A%3Ccircle%20cx%3D%2272%22%20cy%3D%22111%22%20r%3D%221.8%22%20fill%3D%22%237a3e1d%22/%3E%0A%3Cpath%20d%3D%22M57%2082%20Q57%2044%20100%2044%20Q143%2044%20143%2082%20Q100%2070%2057%2082%20Z%22%20fill%3D%22%23ff5a36%22/%3E%0A%3Cpath%20d%3D%22M57%2082%20Q100%2070%20143%2082%22%20stroke%3D%22%23d43f20%22%20stroke-width%3D%224%22%20fill%3D%22none%22/%3E%0A%3Cpath%20d%3D%22M62%2080%20Q34%2074%2018%2086%20Q40%2092%2070%2086%20Z%22%20fill%3D%22%23d43f20%22/%3E%0A%3Ccircle%20cx%3D%22100%22%20cy%3D%2245%22%20r%3D%224.5%22%20fill%3D%22%23ffd84d%22/%3E%0A%3Cg%20transform%3D%22rotate%2814%20128%2062%29%22%3E%3Crect%20x%3D%22120%22%20y%3D%2248%22%20width%3D%2218%22%20height%3D%2226%22%20rx%3D%222%22%20fill%3D%22%23f4f1e6%22/%3E%3Cpath%20d%3D%22M123%2054%20h12%20M123%2058%20h12%20M123%2062%20h8%22%20stroke%3D%22%23ff5a36%22%20stroke-width%3D%221.8%22/%3E%3Cpath%20d%3D%22M120%2066%20h18%22%20stroke%3D%22%23123f2b%22%20stroke-width%3D%221%22%20stroke-dasharray%3D%222%202%22/%3E%3C/g%3E%0A%3Cpath%20d%3D%22M140%2078%20q4%207%200%2010%20q-4%20-3%200%20-10%20z%22%20fill%3D%22%239fd8ff%22/%3E%0A%3C/g%3E%0A%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b2e1f;--pan:#123f2b;--pan2:#185236;--ink:#f4f1e6;--dim:#a9c2b3;--acc:#ff5a36;--sun:#ffd84d;--line:#2a6a49;--ok:#7dffb0;--bad:#ff8a7a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:88px;user-select:none;-webkit-user-select:none}
+h1,h2,h3{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit;border:0}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{background:var(--acc);color:#fff;font-weight:800;border-radius:14px;padding:12px 16px;min-height:48px;box-shadow:0 4px 0 #a8321b}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a8321b}
+.btn.alt{background:var(--pan2);box-shadow:0 4px 0 #08241a}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.small{font-size:13px;color:var(--dim)}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:8px;padding:2px 7px;background:#0b2e1f}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 14px;background:#0b2e1ff2;border-bottom:2px solid var(--line)}
+header h1{font-size:24px;color:var(--sun);flex:1}
+header h1 span{color:var(--acc)}
+.chip{background:var(--pan);border-radius:99px;padding:5px 10px;font-weight:800;font-size:13px;white-space:nowrap}
+.chip.neg{background:#7a1d12}
+main{max-width:640px;margin:0 auto;padding:14px 14px 0}
+.view[hidden]{display:none}
+.sec{font-size:26px;margin:4px 0 12px}
+</style>
+<header>
+  <svg width="40" height="40" viewBox="0 0 200 200" aria-hidden="true" style="flex:none"><defs><clipPath id="hm"><circle cx="100" cy="100" r="93"/></clipPath></defs>
+<circle cx="100" cy="100" r="96" fill="#123f2b"/>
+<g clip-path="url(#hm)">
+<path d="M30 0 L52 0 L110 200 L-40 200 Z" fill="#fff8c9" opacity=".08"/>
+<path d="M148 0 L170 0 L240 200 L90 200 Z" fill="#fff8c9" opacity=".08"/>
+<path d="M0 150 H200 V200 H0 Z" fill="#1f6b43"/>
+<path d="M0 150 H200" stroke="#f4f1e6" stroke-opacity=".5" stroke-width="2"/>
+<ellipse cx="100" cy="200" rx="80" ry="64" fill="#ff5a36"/>
+<ellipse cx="124" cy="206" rx="40" ry="56" fill="#000" opacity=".12"/>
+<text x="100" y="196" font-family="Lilita One, Rubik, sans-serif" font-size="34" text-anchor="middle" fill="#ffd84d">12</text>
+<rect x="56" y="126" width="88" height="17" rx="8.5" fill="#ffd84d"/>
+<path d="M68 126 v17 M82 126 v17 M96 126 v17 M110 126 v17 M124 126 v17 M138 126 v17" stroke="#ff5a36" stroke-width="5"/>
+<g transform="rotate(12 118 140)"><rect x="110" y="138" width="16" height="40" rx="3" fill="#ffd84d"/><rect x="110" y="150" width="16" height="6" fill="#ff5a36"/><rect x="110" y="164" width="16" height="6" fill="#ff5a36"/></g>
+<ellipse cx="58" cy="96" rx="7" ry="10" fill="#d49a5e"/>
+<ellipse cx="142" cy="96" rx="7" ry="10" fill="#d49a5e"/>
+<path d="M76 124 Q100 140 124 124 Q100 134 76 124 Z" fill="#d49a5e"/>
+<ellipse cx="100" cy="92" rx="42" ry="41" fill="#f2c48d"/>
+<path d="M60 100 Q62 132 100 134 Q138 132 140 100 Q132 122 100 124 Q68 122 60 100 Z" fill="#5a3a22" opacity=".22"/>
+<ellipse cx="76" cy="106" rx="8" ry="5" fill="#ff7b6b" opacity=".55"/>
+<ellipse cx="124" cy="106" rx="8" ry="5" fill="#ff7b6b" opacity=".55"/>
+<path d="M77 89 Q86 81 95 89 M105 89 Q114 81 123 89" stroke="#3b2a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M74 76 Q85 70 96 76 M104 76 Q115 70 126 76" stroke="#4a3020" stroke-width="5" fill="none" stroke-linecap="round"/>
+<ellipse cx="100" cy="101" rx="8" ry="6.5" fill="#d49a5e"/>
+<ellipse cx="100" cy="102" rx="5.5" ry="4.5" fill="#e0605a" opacity=".55"/>
+<path d="M82 112 Q100 130 116 112 Z" fill="#7a1f12"/>
+<path d="M85 112 H114 V115 Q100 118 85 115 Z" fill="#fff"/>
+<g transform="rotate(-18 114 116)"><rect x="110" y="110" width="50" height="13" rx="6.5" fill="#8b4513"/><path d="M118 116.5 l5 -3 5 3 5 -3 5 3 5 -3 5 3 5 -3" stroke="#ffd84d" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="156" cy="116.5" rx="3" ry="5" fill="#5b2c0e"/></g>
+<circle cx="79" cy="117" r="3.2" fill="#e3b505"/>
+<circle cx="88" cy="124" r="2.4" fill="#b71c1c"/>
+<circle cx="72" cy="111" r="1.8" fill="#7a3e1d"/>
+<path d="M57 82 Q57 44 100 44 Q143 44 143 82 Q100 70 57 82 Z" fill="#ff5a36"/>
+<path d="M57 82 Q100 70 143 82" stroke="#d43f20" stroke-width="4" fill="none"/>
+<path d="M62 80 Q34 74 18 86 Q40 92 70 86 Z" fill="#d43f20"/>
+<circle cx="100" cy="45" r="4.5" fill="#ffd84d"/>
+<g transform="rotate(14 128 62)"><rect x="120" y="48" width="18" height="26" rx="2" fill="#f4f1e6"/><path d="M123 54 h12 M123 58 h12 M123 62 h8" stroke="#ff5a36" stroke-width="1.8"/><path d="M120 66 h18" stroke="#123f2b" stroke-width="1" stroke-dasharray="2 2"/></g>
+<path d="M140 78 q4 7 0 10 q-4 -3 0 -10 z" fill="#9fd8ff"/>
+</g>
+<circle cx="100" cy="100" r="95" fill="none" stroke="#ffd84d" stroke-width="8"/></svg>
+  <h1>Hopper<span>Life</span></h1>
+  <div class="chip" id="hDay">Tag 1</div>
+  <div class="chip" id="hMoney">80 €</div>
+</header>
+
+<main>
+<style>
+.hero{position:relative;border-radius:24px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#2f7a52 0%,#174d33 45%,#0f3a26 100%);border:2px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:repeating-linear-gradient(90deg,#1f6b43 0 34px,#1a5f3b 34px 68px)}
+.hero::after{content:"";position:absolute;left:-40px;right:-40px;top:-70px;height:160px;background:radial-gradient(closest-side,#fff8c9aa,transparent);pointer-events:none}
+.heroIn{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:6px;align-items:end;padding:14px 14px 0}
+.ava svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 10px #0007)}
+.nm{font-size:14px;color:var(--dim);font-weight:600}
+.lv{font-size:14px;color:var(--sun);font-weight:800;margin-top:6px}
+.title{font-size:clamp(20px,6vw,29px);hyphens:auto;-webkit-hyphens:auto;margin:2px 0 10px;text-shadow:0 3px 0 #0b2e1f}
+.bar{height:14px;background:#0b2e1f;border-radius:99px;overflow:hidden;border:2px solid #0b2e1f}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--acc));border-radius:99px;transition:width .6s}
+.look{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px}
+.look .tag{background:#0b2e1fcc;color:var(--dim);font-weight:600}
+.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:12px 14px 14px}
+.st{background:#0b2e1fd9;border-radius:12px;padding:7px 9px}
+.st b{display:block;font-size:20px;font-family:"Lilita One",sans-serif;font-weight:400}
+.st .bar{height:8px;margin-top:3px}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.acts .btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;font-size:14px}
+.acts small{font-weight:400;font-size:11px;opacity:.85;text-align:center}
+.tip{background:var(--pan);border-left:5px solid var(--sun);border-radius:12px;padding:12px 14px;font-size:15px;margin-top:12px}
+.avsvg .lid{transform-box:fill-box;transform-origin:50% 0;animation:blink 4.5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+.avsvg .breath{transform-box:fill-box;transform-origin:50% 100%;animation:br 3.2s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.012,1.022)}}
+</style>
+<section class="view" id="vHome">
+  <div class="hero">
+    <div class="heroIn">
+      <div class="ava" id="ava"></div>
+      <div style="padding-bottom:14px">
+        <div class="nm" id="nmTxt"></div>
+        <div class="lv" id="lvTxt">Level 0</div>
+        <h2 class="title" id="tiTxt">Futbology-User</h2>
+        <div class="bar"><i id="xpBar" style="width:0"></i></div>
+        <div class="small" id="xpTxt" style="margin-top:4px"></div>
+        <div class="look" id="look"></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="st"><span class="small">Energie</span><b id="sEn">100</b><div class="bar"><i id="enBar"></i></div></div>
+      <div class="st"><span class="small">Bierbauch</span><b id="sBe">0 %</b><div class="bar"><i id="beBar"></i></div></div>
+      <div class="st"><span class="small">Hopper-Ruf</span><b id="sRe">10</b><div class="bar"><i id="reBar"></i></div></div>
+      <div class="st"><span class="small">Grounds</span><b id="sGr">0</b></div>
+      <div class="st"><span class="small">Länderpunkte</span><b id="sLp">0</b></div>
+      <div class="st"><span class="small">Klobasa</span><b id="sKl">0</b></div>
+    </div>
+  </div>
+  <div class="acts">
+    <button class="btn alt" id="bWork">Schicht<small id="workSub"></small></button>
+    <button class="btn alt" id="bWurst">Wurstbude<small id="wurstSub"></small></button>
+    <button class="btn alt" id="bSleep">Pennen<small>Energie voll<br>1 Tag</small></button>
+  </div>
+  <button class="btn" id="bGo" style="width:100%;font-size:19px">Auf zum nächsten Ground</button>
+  <div class="tip" id="tip"></div>
+</section>
+
+<style>
+.filt{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}
+.filt button{flex:none;background:var(--pan);border-radius:99px;padding:8px 14px;min-height:40px;font-weight:800;font-size:14px;color:var(--dim)}
+.filt button.on{background:var(--sun);color:#0b2e1f}
+.list{display:grid;gap:10px}
+.gc{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--pan);border-radius:16px;padding:12px 12px 12px 0;overflow:hidden}
+.gc .rs{align-self:stretch;border-radius:0 6px 6px 0}
+.gc h3{font-size:19px}
+.gc p{margin:2px 0 0;font-size:13px;color:var(--dim)}
+.meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.gc.lock{opacity:.5}
+.gc .btn{padding:10px 12px;min-height:44px;font-size:14px}
+</style>
+<section class="view" id="vTravel" hidden>
+  <h2 class="sec">Grounds &amp; Reisen</h2>
+  <div class="filt" id="filt"></div>
+  <p class="small" id="gCount" style="margin:0 0 10px"></p>
+  <div class="list" id="gList"></div>
+</section>
+
+<style>
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.sum .st{background:var(--pan)}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.flags .tag{background:var(--pan);padding:5px 9px}
+.flags .tag.got{background:var(--sun);color:#0b2e1f}
+.book{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stamp{position:relative;background:var(--pan);border-radius:16px;padding:12px;min-height:110px;border:2px dashed var(--line)}
+.stamp.got{border-style:solid}
+.stamp h3{font-size:15px}
+.stamp p{margin:3px 0 0;font-size:12px;color:var(--dim)}
+.seal{position:absolute;right:8px;bottom:8px;transform:rotate(-12deg);border:3px solid;border-radius:10px;padding:2px 7px;font-family:"Lilita One",sans-serif;font-size:13px}
+.h3s{font-size:20px;margin:16px 0 8px}
+</style>
+<section class="view" id="vBook" hidden>
+  <h2 class="sec">Groundbook</h2>
+  <div class="sum" id="bkSum"></div>
+  <h3 class="h3s">Länderpunkte</h3>
+  <div class="flags" id="flags"></div>
+  <h3 class="h3s">Souvenir-Regal</h3>
+  <div class="flags" id="souv"></div>
+  <h3 class="h3s">Stempel</h3>
+  <div class="book" id="bList"></div>
+</section>
+
+<style>
+.ach{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--pan);border-radius:14px;padding:10px 12px}
+.ach .ic{width:44px;height:44px;border-radius:12px;background:#0b2e1f;display:grid;place-items:center;font-family:"Lilita One";font-size:20px;color:var(--dim)}
+.ach.got .ic{background:var(--sun);color:#0b2e1f}
+.ach h3{font-size:16px}
+.ach p{margin:1px 0 0;font-size:12px;color:var(--dim)}
+.rk{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--pan)}
+.rk.me{background:var(--acc)}
+.rk b{font-family:"Lilita One";font-weight:400;font-size:18px}
+</style>
+<section class="view" id="vAch" hidden>
+  <h2 class="sec">Hopper-Rangliste</h2>
+  <div class="list" id="rank"></div>
+  <h2 class="sec" style="margin-top:22px">Erfolge</h2>
+  <p class="small" id="achCount" style="margin:-6px 0 10px"></p>
+  <div class="list" id="achList"></div>
+</section>
+
+<style>
+.pk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--pan);border-radius:16px;padding:13px}
+.pk h3{font-size:17px}
+.pk p{margin:3px 0 0;font-size:13px;color:var(--dim)}
+.pk .btn{padding:10px 12px;min-height:44px;font-size:14px}
+.reset{margin:26px auto 10px;display:block;background:none;color:var(--dim);text-decoration:underline;min-height:44px}
+</style>
+<section class="view" id="vShop" hidden>
+  <h2 class="sec">Proviant</h2>
+  <div class="list" id="cList"></div>
+  <h2 class="sec" style="margin-top:22px">Hopper-Kram</h2>
+  <div class="list" id="pList"></div>
+  <button class="reset" id="bReset">Spielstand zurücksetzen</button>
+</section>
+</main>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#071f15;border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;padding:8px 2px 10px;min-height:62px;font-size:11px;font-weight:600;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:3px}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--sun)}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:30;background:var(--sun);color:#0b2e1f;font-weight:800;border-radius:14px;padding:10px 16px;box-shadow:0 6px 20px #0008;max-width:92vw;text-align:center;animation:pop .3s}
+</style>
+<nav id="nav">
+  <button data-v="vHome" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-7 8-7s7 2 8 7"/></svg>Hopper</button>
+  <button data-v="vTravel"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg>Reisen</button>
+  <button data-v="vBook"><svg viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-3a3 3 0 0 0-3 3"/><path d="M20 4v14h-6"/></svg>Groundbook</button>
+  <button data-v="vAch"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/></svg>Erfolge</button>
+  <button data-v="vShop"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Kram</button>
+</nav>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;background:#04140dee;display:flex;align-items:center;justify-content:center;padding:14px}
+.ov[hidden]{display:none}
+.card{width:100%;max-width:450px;max-height:92vh;overflow:auto;background:var(--pan);border:2px solid var(--line);border-radius:22px;padding:18px;animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.card h2{font-size:27px;margin-bottom:8px}
+.card .txt p{margin:0 0 8px}
+.ch{display:grid;gap:9px;margin-top:14px}
+.ch .btn{text-align:left;display:flex;flex-direction:column;gap:1px}
+.ch .btn small{font-weight:400;font-size:13px;opacity:.85}
+.kind{display:inline-block;font-weight:800;font-size:12px;border-radius:8px;padding:3px 8px;margin-bottom:8px;background:var(--acc)}
+.res{display:grid;gap:4px;margin:8px 0;padding:10px 12px;background:#0b2e1f;border-radius:12px;font-size:15px}
+.res div{display:flex;justify-content:space-between;gap:10px}
+.splash{text-align:center;margin:-4px 0 14px}
+.splash svg{display:block;margin:0 auto}
+.splash .wm{font-family:"Lilita One",Rubik,sans-serif;font-size:44px;line-height:1;color:var(--sun);margin-top:8px}
+.splash .wm span{color:var(--acc)}
+.splash .wurst{width:200px;height:14px;margin:6px auto 0}
+.splash .slog{font-weight:600;margin-top:8px}.splash .slog b{color:var(--sun)}
+.fld{display:grid;gap:5px;margin:10px 0}
+.fld input{background:#0b2e1f;border-radius:12px;padding:12px;font-size:16px;min-height:48px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cols button{min-height:52px;border-radius:12px;border:3px solid transparent;font-weight:800;font-size:13px}
+.cols button.on{border-color:var(--sun)}
+</style>
+<div class="ov" id="mod" style="z-index:25" hidden><div class="card" id="modCard"></div></div>
+
+<style>
+.tripC{max-width:520px}
+.route{position:relative;height:120px;margin:12px 0 6px;border-radius:16px;background:linear-gradient(#1c5c3b,#123f2b);overflow:hidden}
+.route .rail{position:absolute;left:28px;right:28px;top:76px;height:6px;background:repeating-linear-gradient(90deg,#f4f1e6 0 14px,transparent 14px 24px);border-radius:3px;opacity:.6}
+.route .pin{position:absolute;top:68px;width:22px;height:22px;border-radius:50%;border:4px solid var(--ink);background:var(--bg)}
+.route .pin.a{left:20px}.route .pin.b{right:20px;background:var(--sun)}
+.veh{position:absolute;top:30px;left:28px;width:64px;margin-left:-32px;transition:left 1.1s ease-in-out}
+.veh svg{width:64px;height:40px;display:block}
+.rlab{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);gap:10px}
+.log{margin-top:10px;display:grid;gap:5px;font-size:14px;max-height:170px;overflow:auto}
+.log div{background:#0b2e1f;border-radius:10px;padding:6px 10px}
+</style>
+<div class="ov" id="trip" hidden>
+  <div class="card tripC">
+    <span class="kind" id="tKind">Unterwegs</span>
+    <h2 id="tTo">…</h2>
+    <div class="route"><div class="rail"></div><div class="pin a"></div><div class="pin b"></div><div class="veh" id="veh"></div></div>
+    <div class="rlab"><span>Heimat</span><span id="tInfo"></span></div>
+    <div class="log" id="tLog"></div>
+  </div>
+</div>
+
+<style>
+#mg .card{padding:12px}
+#cv{width:100%;max-width:360px;aspect-ratio:320/420;display:block;margin:0 auto;border-radius:14px;touch-action:none;background:#123f2b}
+.mgh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.mgh h2{font-size:22px;margin:0}
+.sprint{position:relative;height:46px;border-radius:12px;background:#0b2e1f;overflow:hidden;margin:14px 0}
+.sprint .zone{position:absolute;top:0;bottom:0;background:#2fbf71}
+.sprint .mk{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--sun);border-radius:3px}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:6px}
+.dots i{width:16px;height:16px;border-radius:50%;background:#0b2e1f}
+</style>
+<div class="ov" id="mg" hidden>
+  <div class="card">
+    <div class="mgh"><h2>Halbzeit-Imbiss</h2><span class="chip" id="mgHud">15 s</span></div>
+    <canvas id="cv" width="320" height="420"></canvas>
+    <p class="small" style="margin:8px 0 0;text-align:center">Wischen: Klobasa und Bier fangen, goldene Klobasa zählt dreifach. Fliegenden Bechern ausweichen.</p>
+  </div>
+</div>
+
+<script>
+{
+/* =============== DATEN =============== */
+const MAXL=20;
+const XP=Array.from({length:MAXL+1},(_,n)=>Math.round(35*n**1.75));
+const T=['Futbology-User','Sofa-Scout','Kreisliga-Tourist','Sportplatz-Sammler','Bratwurst-Kenner','Auswärtsfahrer','Regionalliga-Veteran','Traditionsground-Pilger','Länderpunkt-Jäger','Europa-Hopper','Kutten-Träger','Insel-Hopper','Hexenkessel-Überlebender','Fernreise-Hopper','Exoten-Jäger','Kontinente-Sammler','Hopper-Veteran','Hopper-Legende','Groundbook-Gott','Lebende Legende','Ultimativer Groundhopper'];
+const R={c:['Gewöhnlich','#9fb8a8',1],s:['Selten','#4fb3ff',1.3],e:['Episch','#c77dff',1.7],l:['Legendär','#ffd84d',2.3]};
+const CN={DE:'Deutschland',LI:'Liechtenstein',CZ:'Tschechien',SM:'San Marino',AD:'Andorra',FO:'Färöer',PL:'Polen',HR:'Kroatien',IE:'Irland',CH:'Schweiz',PT:'Portugal',GB:'Großbritannien',MT:'Malta',GI:'Gibraltar',IS:'Island',NO:'Norwegen',IT:'Italien',GR:'Griechenland',RS:'Serbien',TR:'Türkei',EG:'Ägypten',BR:'Brasilien',MX:'Mexiko',ZA:'Südafrika',AR:'Argentinien',JP:'Japan',EC:'Ecuador',BO:'Bolivien'};
+const KONT={EG:'Afrika',ZA:'Afrika',BR:'Südamerika',AR:'Südamerika',EC:'Südamerika',BO:'Südamerika',MX:'Nordamerika',JP:'Asien'};
+const kont=cc=>KONT[cc]||'Europa';
+const G=[
+ ['dorf','Sportplatz am Dorfteich','SV Kartoffelacker, Kreisliga B. Die Enten schauen mit.','DE',0,12,3,'c',.03],
+ ['aldi','Kunstrasen hinterm Discounter','Kreisliga A. Parkplatz und Vereinsheim in einem.','DE',0,25,3,'c',.05],
+ ['asche','Ascheplatz Zeche Karl','Bezirksliga im Pott. Danach sind die Knie rot.','DE',0,60,4,'c',.08],
+ ['kuh','Sportplatz Kuhweide','Unter der Woche grasen hier Kühe. Vorsicht beim Einwurf.','DE',1,90,2,'c',.03],
+ ['feuer','Platz am Feuerwehrhaus','Kreisliga. Die Stadionwurst grillt der Löschzug.','DE',1,70,3,'c',.05],
+ ['klaer','Stadion an der Kläranlage','Landesliga. Man riecht es, bevor man es sieht.','DE',1,120,6,'c',.1],
+ ['wald','Waldstadion Hinterwald','Oberliga, Holztribüne mit viel Patina.','DE',2,250,8,'s',.12],
+ ['steil','Bergsportplatz Steilhang','Zwei Meter Gefälle von Tor zu Tor.','DE',2,300,6,'s',.06],
+ ['platte','Plattenbau-Schüssel','Regionalliga, 412 Zuschauer, 3 Ordner.','DE',3,380,12,'s',.25],
+ ['insel','Inselsportplatz Nordsee','Nur per Fähre. Der Ball landet gern im Watt.','DE',3,420,6,'s',.04,1],
+ ['zeche','Zechenstadion','Stehränge aus Schlacke und Stolz.','DE',3,350,10,'s',.2],
+ ['oval','Altes Oval Ostkurve','Laufbahn, Flutlichtmasten, purer Kult.','DE',4,480,12,'s',.22],
+ ['wupper','Stadion am Zoo','Wuppertal. Nebenan brüllen die Löwen.','DE',4,320,15,'s',.15],
+ ['bornheim','Bornheimer Hang','Frankfurt. Traditionsplatz am Hang.','DE',4,350,15,'s',.2],
+ ['foerster','An der Alten Försterei','Berlin. Von den eigenen Fans mit aufgebaut.','DE',5,500,25,'s',.2],
+ ['hafen','Hafenstraße','Essen. Traditionsverein, laute Ränge.','DE',5,300,20,'s',.3],
+ ['bieber','Bieberer Berg','Offenbach. Steile Ränge, viel Geschichte.','DE',5,300,20,'s',.3],
+ ['groten','Grotenburg','Krefeld. Ein Klassiker unter den Traditionsgrounds.','DE',5,420,15,'s',.2],
+ ['millern','Millerntor','Hamburg, St. Pauli. Kiez-Kult.','DE',6,450,30,'e',.25],
+ ['helgo','Sportplatz Helgoland','Hochseeinsel. Wind von allen Seiten.','DE',6,500,5,'e',.02,1],
+ ['betze','Betzenberg','Kaiserslautern. Der Berg bebt.','DE',6,400,30,'e',.3],
+ ['sued','Westfalenstadion','Dortmund. Die riesige Südtribüne.','DE',7,350,35,'e',.3],
+ ['vaduz','Rheinpark Vaduz','Liechtenstein. Länderpunkt mit Bergblick.','LI',6,550,15,'s',.04],
+ ['letna','Letná','Prag. Das Bier ist billiger als Wasser.','CZ',7,350,20,'s',.25],
+ ['sm','San Marino Stadium','Serravalle. Kleine Republik, großer Länderpunkt.','SM',7,1000,10,'s',.03],
+ ['ad','Estadi Nacional','Andorra la Vella. Fußball in den Pyrenäen.','AD',8,1300,10,'s',.03],
+ ['eidi','Eiði-Platz','Färöer. Kunstrasen direkt am Atlantik.','FO',8,1900,10,'e',.04,1],
+ ['legia','Łazienkowska','Warschau. Die Kurve ist eine Wand.','PL',9,600,25,'s',.4],
+ ['maksimir','Maksimir','Zagreb. Graue Betonschüssel, große Stimmung.','HR',9,1000,20,'s',.35],
+ ['imotski','Gospin Dolac','Imotski. Hoch über dem Blauen See.','HR',9,1300,8,'e',.12],
+ ['daly','Dalymount Park','Dublin. Old-School-Ground mit Charme.','IE',10,1300,20,'s',.15],
+ ['gspon','Ottmar-Hitzfeld-Stadion','Gspon, Schweiz. Über 2.000 m hoch, nur per Seilbahn.','CH',10,750,0,'l',.02],
+ ['braga','Estádio Municipal de Braga','Portugal. In einen Steinbruch gebaut.','PT',10,2300,20,'e',.1],
+ ['anfield','Anfield','Liverpool. Gänsehaut vor dem Anpfiff.','GB',11,900,60,'e',.2],
+ ['celtic','Celtic Park','Glasgow. Ohrenbetäubend.','GB',11,1300,45,'e',.3],
+ ['wrex','Racecourse Ground','Wrexham, Wales. Uralter Fußballboden.','GB',11,1000,35,'e',.15],
+ ['mt',"Ta' Qali",'Malta. Sonne, Staub, Länderpunkt.','MT',11,1900,10,'s',.05,1],
+ ['gib','Victoria Stadium','Gibraltar. Direkt neben der Landebahn.','GI',12,2600,10,'e',.05],
+ ['is','Laugardalsvöllur','Reykjavík. Huh!','IS',12,2200,20,'e',.03,1],
+ ['henn','Henningsvær Stadion','Lofoten. Ein Platz mitten im Meer.','NO',12,2600,0,'l',.02],
+ ['napoli','Stadio Maradona','Neapel. Feuer, Leidenschaft, Chaos.','IT',13,1600,30,'e',.4],
+ ['toumba','Toumba','Thessaloniki. Ein echter Hexenkessel.','GR',13,2000,35,'e',.45],
+ ['marakana','Marakana','Belgrad. Ewiges Derby, ewiger Lärm.','RS',14,1300,30,'e',.55],
+ ['kadikoy','Kadıköy','Istanbul. Lauter als jede Durchsage.','TR',14,2200,45,'e',.5],
+ ['cairo','Cairo International Stadium','Kairo. Hitze und Zehntausende Kehlen.','EG',14,2900,15,'e',.3],
+ ['svalbard','Fußballplatz Longyearbyen','Spitzbergen. Einer der nördlichsten Plätze der Welt.','NO',15,3300,0,'l',.01,1],
+ ['maracana','Maracanã','Rio de Janeiro. Die Fußball-Kathedrale.','BR',15,9800,50,'l',.3],
+ ['azteca','Estadio Azteca','Mexiko-Stadt. Hier fanden zwei WM-Endspiele statt.','MX',15,9600,45,'l',.25],
+ ['soccercity','Soccer City','Johannesburg. Sieht aus wie ein riesiger Kochtopf.','ZA',16,8800,25,'e',.2],
+ ['bombonera','La Bombonera','Buenos Aires. Die Tribüne bebt wirklich.','AR',17,11500,60,'l',.5],
+ ['kashima','Kashima Stadium','Japan. Picobello sauber, sogar die Fans.','JP',17,9000,30,'e',.05],
+ ['quito','Estadio Atahualpa','Quito. 2.800 m, die Luft ist dünn.','EC',18,10000,15,'e',.2],
+ ['ushuaia','Platz am Ende der Welt','Ushuaia, Feuerland. Weiter südlich wird es schwierig.','AR',19,13000,5,'l',.02],
+ ['lapaz','Estadio Hernando Siles','La Paz, 3.600 m. Das Finale deiner Hopper-Karriere.','BO',20,10500,25,'l',.3]
+].map(([id,n,p,cc,l,d,t,r,h,isl])=>({id,n,p,cc,l,d,t,r,h,isl:!!isl,x:Math.round((22+l*18)*R[r][2])}));
+const M=[
+ {id:'rad',n:'Fahrrad',l:0,v:18,k:0,f:.06,ty:'rad',mx:60,fx:0},
+ {id:'regio',n:'Regionalbahn',l:0,v:60,k:.06,f:.33,ty:'zug',mx:900,fx:0},
+ {id:'bus',n:'Fernbus',l:2,v:75,k:.05,f:.2,ty:'bus',mx:2600,fx:5},
+ {id:'faehre',n:'Fähre + Bahn',l:3,v:40,k:.08,f:.15,ty:'faehre',mx:2500,fx:15},
+ {id:'spr',n:'Hopper-Sprinter',l:4,v:95,k:.04,f:.15,ty:'auto',mx:3500,fx:0},
+ {id:'ice',n:'ICE',l:5,v:180,k:.12,f:.3,ty:'zug',mx:1500,fx:0},
+ {id:'nacht',n:'Nachtzug',l:7,v:90,k:.08,f:.2,ty:'zug',mx:2800,fx:10,sl:1},
+ {id:'flug',n:'Billigflieger',l:8,v:650,k:.06,f:.18,ty:'flug',mx:4500,fx:45},
+ {id:'lang',n:'Langstreckenflug',l:13,v:850,k:.07,f:.15,ty:'flug',mx:15000,fx:150}
+];
+const P=[
+ {id:'kuehl',n:'Klobasa-Kühltasche',p:'Reisen kosten 25 % weniger Energie.',l:1,c:40},
+ {id:'power',n:'Powerbank',p:'Nie wieder leerer Akku vor dem Check-in.',l:1,c:25},
+ {id:'bc',n:'BahnCard 50',p:'Zugfahrten zum halben Preis.',l:2,c:120},
+ {id:'regen',n:'Neutrale Regenjacke',p:'Fremde Fans erkennen dich 40 % seltener.',l:3,c:90},
+ {id:'navi',n:'Störungs-App',p:'Verspätungen 25 % kürzer.',l:4,c:80},
+ {id:'bauch',n:'Bauchtasche',p:'Schützt vor Taschendieben. Sitzt auf dem Bierbauch wie angegossen.',l:5,c:35},
+ {id:'netz',n:'Ruf in der Hopper-Gruppe',p:'Die Hopperkasse verlangt nur noch die Hälfte.',l:6,c:100},
+ {id:'schwarz',n:'Ticket-Kontakte',p:'Ausverkaufte Spiele werden viel billiger.',l:7,c:120},
+ {id:'dolm',n:'Übersetzer-App',p:'Im Ausland 25 % weniger Fan-Ärger.',l:8,c:60},
+ {id:'sonne',n:'Hopper-Sonnenbrille',p:'Sitzt auf der Stirn. +10 Hopper-Ruf.',l:9,c:30},
+ {id:'kutte',n:'Hopper-Kutte',p:'+20 % XP pro Ground. Für jedes Land ein Aufnäher.',l:10,c:150},
+ {id:'bc100',n:'BahnCard 100',p:'Alle Zugfahrten gratis.',l:11,c:400},
+ {id:'lounge',n:'Lounge-Zugang',p:'Nach Flügen +25 Energie.',l:13,c:250},
+ {id:'ehren',n:'Ehrenkarte Hopper-Verband',p:'Eintritt überall frei, +25 % Lohn.',l:15,c:300}
+];
+const C=[
+ {id:'dose',n:'Dosen-Klobasa',p:'+20 Energie, etwas Bierbauch.',c:5,f:()=>{S.energy=cl(S.energy+20);S.klob++;belly(2)}},
+ {id:'energy',n:'Energydrink',p:'+30 Energie.',c:8,f:()=>{S.energy=cl(S.energy+30)}},
+ {id:'kasten',n:'Kasten für die Gruppe',p:'+8 Hopper-Ruf, Bierbauch wächst.',c:18,f:()=>{S.rep=cl(S.rep+8);S.beer+=3;belly(4)}}
+];
+const NPC=[['Futbology-Frank',40],['Sofa-Sören',90],['Bahn-Bernd',180],['Wimpel-Willi',300],['Kutten-Kalle',450],['Länderpunkt-Lutz',620],['Klobasa-Klaus',800],['Die Legende aus dem Pott',980]];
+const COLS=[['Rot-Weiß','#d32f2f','#ffffff'],['Blau-Weiß','#1e5bb8','#ffffff'],['Schwarz-Gelb','#1b1b1b','#ffd200'],['Grün-Weiß','#1f8a4c','#ffffff'],['Lila-Weiß','#6a2c91','#ffffff'],['Schwarz-Weiß','#222222','#f2f2f2']];
+const SOUV=['Wimpel','Schal','Pin','Ticket','Becher','Aufnäher','Programmheft'];
+const KEY='hopperlife-v2';
+const fresh=()=>({setup:false,name:'',club:'',c1:'#d32f2f',c2:'#ffffff',lvl:0,xp:0,money:80,energy:100,belly:0,klob:0,beer:0,rep:10,day:1,vis:{},souv:{},perks:[],ach:[],won:false,trips:0,kicks:0,fails:0,km:0,best:0,cnt:0});
+let S,filter='open';
+const $=i=>document.getElementById(i);
+const has=p=>S.perks.includes(p);
+const rnd=Math.random,pick=a=>a[Math.floor(rnd()*a.length)];
+const cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+const belly=n=>S.belly=cl(S.belly+n);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const eur=n=>Math.round(n).toLocaleString('de-DE')+' €';
+const km=n=>n.toLocaleString('de-DE')+' km';
+const fmtH=h=>h<1?Math.round(h*60)+' Min.':(Math.round(h*10)/10).toString().replace('.',',')+' h';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const counted=g=>S.vis[g.id]==='full'||S.vis[g.id]==='half';
+const cset=()=>new Set(G.filter(counted).map(g=>g.cc));
+const nG=()=>G.filter(counted).length;
+const pts=()=>nG()*10+cset().size*15+S.lvl*5;
+const region=g=>g.cc==='DE'?'de':kont(g.cc)==='Europa'?'eu':'welt';
+
+const LOGO=(id,sz)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 200 200" role="img" aria-label="HopperLife Maskottchen"><defs><clipPath id="${id}"><circle cx="100" cy="100" r="93"/></clipPath></defs><circle cx="100" cy="100" r="96" fill="#123f2b"/><g clip-path="url(#${id})"><path d="M30 0 L52 0 L110 200 L-40 200 Z" fill="#fff8c9" opacity=".08"/><path d="M148 0 L170 0 L240 200 L90 200 Z" fill="#fff8c9" opacity=".08"/><path d="M0 150 H200 V200 H0 Z" fill="#1f6b43"/><path d="M0 150 H200" stroke="#f4f1e6" stroke-opacity=".5" stroke-width="2"/><ellipse cx="100" cy="200" rx="80" ry="64" fill="#ff5a36"/><ellipse cx="124" cy="206" rx="40" ry="56" fill="#000" opacity=".12"/><text x="100" y="196" font-family="Lilita One, Rubik, sans-serif" font-size="34" text-anchor="middle" fill="#ffd84d">12</text><rect x="56" y="126" width="88" height="17" rx="8.5" fill="#ffd84d"/><path d="M68 126 v17 M82 126 v17 M96 126 v17 M110 126 v17 M124 126 v17 M138 126 v17" stroke="#ff5a36" stroke-width="5"/><g transform="rotate(12 118 140)"><rect x="110" y="138" width="16" height="40" rx="3" fill="#ffd84d"/><rect x="110" y="150" width="16" height="6" fill="#ff5a36"/><rect x="110" y="164" width="16" height="6" fill="#ff5a36"/></g><ellipse cx="58" cy="96" rx="7" ry="10" fill="#d49a5e"/><ellipse cx="142" cy="96" rx="7" ry="10" fill="#d49a5e"/><path d="M76 124 Q100 140 124 124 Q100 134 76 124 Z" fill="#d49a5e"/><ellipse cx="100" cy="92" rx="42" ry="41" fill="#f2c48d"/><path d="M60 100 Q62 132 100 134 Q138 132 140 100 Q132 122 100 124 Q68 122 60 100 Z" fill="#5a3a22" opacity=".22"/><ellipse cx="76" cy="106" rx="8" ry="5" fill="#ff7b6b" opacity=".55"/><ellipse cx="124" cy="106" rx="8" ry="5" fill="#ff7b6b" opacity=".55"/><path d="M77 89 Q86 81 95 89 M105 89 Q114 81 123 89" stroke="#3b2a1a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M74 76 Q85 70 96 76 M104 76 Q115 70 126 76" stroke="#4a3020" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="101" rx="8" ry="6.5" fill="#d49a5e"/><ellipse cx="100" cy="102" rx="5.5" ry="4.5" fill="#e0605a" opacity=".55"/><path d="M82 112 Q100 130 116 112 Z" fill="#7a1f12"/><path d="M85 112 H114 V115 Q100 118 85 115 Z" fill="#fff"/><g transform="rotate(-18 114 116)"><rect x="110" y="110" width="50" height="13" rx="6.5" fill="#8b4513"/><path d="M118 116.5 l5 -3 5 3 5 -3 5 3 5 -3 5 3 5 -3" stroke="#ffd84d" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="156" cy="116.5" rx="3" ry="5" fill="#5b2c0e"/></g><circle cx="79" cy="117" r="3.2" fill="#e3b505"/><circle cx="88" cy="124" r="2.4" fill="#b71c1c"/><circle cx="72" cy="111" r="1.8" fill="#7a3e1d"/><path d="M57 82 Q57 44 100 44 Q143 44 143 82 Q100 70 57 82 Z" fill="#ff5a36"/><path d="M57 82 Q100 70 143 82" stroke="#d43f20" stroke-width="4" fill="none"/><path d="M62 80 Q34 74 18 86 Q40 92 70 86 Z" fill="#d43f20"/><circle cx="100" cy="45" r="4.5" fill="#ffd84d"/><g transform="rotate(14 128 62)"><rect x="120" y="48" width="18" height="26" rx="2" fill="#f4f1e6"/><path d="M123 54 h12 M123 58 h12 M123 62 h8" stroke="#ff5a36" stroke-width="1.8"/><path d="M120 66 h18" stroke="#123f2b" stroke-width="1" stroke-dasharray="2 2"/></g><path d="M140 78 q4 7 0 10 q-4 -3 0 -10 z" fill="#9fd8ff"/></g><circle cx="100" cy="100" r="95" fill="none" stroke="#ffd84d" stroke-width="6"/></svg>`;
+/* =============== AVATAR =============== */
+const PAL=['#e53935','#1e88e5','#fdd835','#43a047','#8e24aa','#fb8c00','#00acc1','#f4f1e6','#6d4c41','#d81b60'];
+function avatar(p){
+ const L=S.lvl,b=S.belly,c1=S.c1,c2=S.c2,sk='#f2c48d',skD='#d49a5e',hairC=L>=16?'#7b7b7b':'#4a3020',beardC=L>=16?'#8a8580':'#6b4428';
+ const rx=38+b*.42,ry=56+b*.14,cy=206,X=120;
+ const hem=b>50?250-(b-50)*.6:400;
+ const hoodie=L<2,kutte=has('kutte')||L>=10,shorts=L>=5,sandals=L>=9,cap=L>=4&&L<13,recede=L>=14,bald=L>=18,sun=has('sonne')||L>=13,pack=has('bauch')||L>=5,phone=L<3,beerH=L>=3,wurst=L>=6;
+ const shirt=hoodie?'#8b95a1':c1,dark='#00000033';
+ const lh={x:X-rx-6,y:250},rh={x:X+rx+22,y:150};
+ let s=`<svg viewBox="0 0 240 320" class="avsvg" role="img" aria-label="Dein Hopper, Level ${L}">
+ <defs><radialGradient id="${p}sk" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffe0b8"/><stop offset=".7" stop-color="${sk}"/><stop offset="1" stop-color="${skD}"/></radialGradient>
+ <radialGradient id="${p}bl" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffd9ad"/><stop offset="1" stop-color="${skD}"/></radialGradient>
+ <linearGradient id="${p}dn" x1="0" x2="1"><stop offset="0" stop-color="#4a6fa5"/><stop offset="1" stop-color="#2f4d7a"/></linearGradient>
+ <clipPath id="${p}cl"><rect x="0" y="0" width="240" height="${hem}"/></clipPath></defs>`;
+ s+=`<ellipse cx="${X}" cy="309" rx="${48+b*.35}" ry="8" fill="#0007"/>`;
+ // Beine
+ if(shorts){
+  s+=`<rect x="${X-26}" y="262" width="20" height="36" rx="8" fill="url(#${p}bl)"/><rect x="${X+6}" y="262" width="20" height="36" rx="8" fill="url(#${p}bl)"/>`;
+  if(sandals)s+=`<rect x="${X-27}" y="282" width="22" height="17" rx="4" fill="#f4f1e6"/><rect x="${X+5}" y="282" width="22" height="17" rx="4" fill="#f4f1e6"/><path d="M${X-27} 286h22M${X+5} 286h22" stroke="#c8c3b4" stroke-width="2"/>`;
+  s+=`<path d="M${X-32} 236h64l2 32h-30l-4-10-4 10h-30z" fill="#7d7650"/><rect x="${X-30}" y="250" width="12" height="11" rx="2" fill="#6a6443"/><rect x="${X+18}" y="250" width="12" height="11" rx="2" fill="#6a6443"/>`;
+ }else{
+  s+=`<path d="M${X-30} 236h60l-2 62h-22l-6-44-6 44h-22z" fill="#2f4a75"/><path d="M${X-22} 250v44M${X+22} 250v44" stroke="#24395c" stroke-width="2"/>`;
+ }
+ if(sandals)s+=`<ellipse cx="${X-16}" cy="302" rx="15" ry="5" fill="#6d4c41"/><ellipse cx="${X+16}" cy="302" rx="15" ry="5" fill="#6d4c41"/><path d="M${X-24} 296l16 4M${X+8} 300l16-4" stroke="#4e342e" stroke-width="4"/>`;
+ else s+=`<path d="M${X-32} 304q2-10 16-10h6v10z" fill="#f4f1e6"/><path d="M${X+32} 304q-2-10-16-10h-6v10z" fill="#f4f1e6"/><path d="M${X-32} 304h22M${X+10} 304h22" stroke="${c1}" stroke-width="3"/>`;
+ // Kapuze hinten
+ if(hoodie)s+=`<ellipse cx="${X}" cy="146" rx="40" ry="20" fill="#727c87"/>`;
+ // Hals
+ s+=`<rect x="${X-13}" y="126" width="26" height="22" fill="${skD}"/>`;
+ // linker Arm (hängt)
+ s+=`<path d="M${X-30} 160 Q${X-rx-16} 190 ${lh.x} 222" stroke="${shirt}" stroke-width="24" fill="none" stroke-linecap="round"/>`;
+ s+=`<path d="M${lh.x} 220 L${lh.x+1} ${lh.y-6}" stroke="${hoodie?shirt:sk}" stroke-width="18" stroke-linecap="round"/>`;
+ // rechter Arm (hoch)
+ s+=`<path d="M${X+30} 160 Q${X+rx+18} 176 ${X+rx+14} 196" stroke="${shirt}" stroke-width="24" fill="none" stroke-linecap="round"/>`;
+ s+=`<path d="M${X+rx+14} 194 L${rh.x} ${rh.y+8}" stroke="${hoodie?shirt:sk}" stroke-width="18" stroke-linecap="round"/>`;
+ // Körper
+ s+=`<g class="breath">`;
+ s+=`<ellipse cx="${X}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${p}bl)"/>`;
+ if(b>50){s+=`<ellipse cx="${X+3}" cy="${cy+ry*.55}" rx="4" ry="3" fill="#b07a45"/><path d="M${X-6} ${cy+ry*.62}q6 4 14 0M${X-3} ${cy+ry*.75}q4 3 8 0" stroke="#9c6b3e" stroke-width="1.2" fill="none"/>`}
+ s+=`<g clip-path="url(#${p}cl)">`;
+ s+=`<path d="M${X-36} 150 Q${X} 138 ${X+36} 150 L${X+rx*.86} 196 L${X-rx*.86} 196Z" fill="${shirt}"/><ellipse cx="${X}" cy="${cy}" rx="${rx+1}" ry="${ry+1}" fill="${shirt}"/>`;
+ s+=`<ellipse cx="${X+rx*.45}" cy="${cy+6}" rx="${rx*.55}" ry="${ry*.9}" fill="${dark}"/><ellipse cx="${X-rx*.35}" cy="${cy-ry*.35}" rx="${rx*.3}" ry="${ry*.3}" fill="#ffffff22"/>`;
+ if(hoodie){
+  s+=`<path d="M${X-24} ${cy+6}h48l6 26h-60z" fill="#7b8592"/><path d="M${X-7} 150v26M${X+7} 150v26" stroke="#e8e8e8" stroke-width="2.5"/><circle cx="${X-7}" cy="177" r="2.5" fill="#e8e8e8"/><circle cx="${X+7}" cy="177" r="2.5" fill="#e8e8e8"/>`;
+  s+=`<rect x="${X+10}" y="186" width="18" height="18" rx="5" fill="#2fbf71"/><text x="${X+19}" y="200" font-size="13" text-anchor="middle" fill="#fff" font-family="Rubik" font-weight="800">F</text>`;
+ }else{
+  s+=`<path d="M${X-14} 146 L${X} 166 L${X+14} 146" stroke="${c2}" stroke-width="5" fill="none"/>`;
+  s+=`<path d="M${X-rx+4} ${cy-30} Q${X-rx-2} ${cy} ${X-rx+6} ${cy+40}" stroke="${c2}" stroke-width="6" fill="none"/><path d="M${X+rx-4} ${cy-30} Q${X+rx+2} ${cy} ${X+rx-6} ${cy+40}" stroke="${c2}" stroke-width="6" fill="none"/>`;
+  s+=`<path d="M${X-24} 172 l10 0 0 10 q0 8 -5 10 q-5 -2 -5 -10z" fill="${c2}" stroke="#0003"/><text x="${X+16}" y="${cy+22}" font-size="${26+b*.12}" text-anchor="middle" fill="${c2}" font-family="Lilita One" opacity=".9">12</text>`;
+ }
+ // Flecken auf dem Shirt
+ const ss=[[-18,14],[14,-6],[24,30],[-28,36],[4,44],[-10,-14],[32,8],[-36,6]].slice(0,Math.min(8,Math.floor(S.klob/5)));
+ ss.forEach(([dx,dy],i)=>s+=`<ellipse cx="${X+dx*(rx/40)}" cy="${cy+dy}" rx="${5+i%3}" ry="${3+i%2}" fill="${i%2?'#e3b505':'#b71c1c'}" opacity=".85" transform="rotate(${i*37} ${X+dx*(rx/40)} ${cy+dy})"/>`);
+ s+=`</g>`;
+ if(b>50)s+=`<path d="M${X-rx+2} ${hem} Q${X} ${hem+6} ${X+rx-2} ${hem}" stroke="${shirt}" stroke-width="5" fill="none"/>`;
+ // Kutte
+ if(kutte){
+  const cs=[...cset()];
+  s+=`<path d="M${X-36} 150 Q${X-rx-4} 196 ${X-rx*.9} ${cy+44} L${X-rx*.42} ${cy+50} Q${X-24} ${cy-10} ${X-14} 148Z" fill="url(#${p}dn)" stroke="#1f3558" stroke-width="2"/>`;
+  s+=`<path d="M${X+36} 150 Q${X+rx+4} 196 ${X+rx*.9} ${cy+44} L${X+rx*.42} ${cy+50} Q${X+24} ${cy-10} ${X+14} 148Z" fill="url(#${p}dn)" stroke="#1f3558" stroke-width="2"/>`;
+  s+=`<path d="M${X-rx*.42+3} ${cy+46} Q${X-22} ${cy-8} ${X-15} 152M${X+rx*.42-3} ${cy+46} Q${X+22} ${cy-8} ${X+15} 152" stroke="#c9d6ea" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>`;
+  const spots=[[-.72,-.5],[-.62,-.15],[-.75,.2],[-.6,.5],[.72,-.5],[.62,-.15],[.75,.2],[.6,.5],[-.55,-.78],[.55,-.78],[-.85,.0],[.85,.0],[-.68,.72],[.68,.72]];
+  cs.slice(0,14).forEach((cc,i)=>{const [fx,fy]=spots[i],px=X+fx*rx,py=cy+fy*ry*.75,col=PAL[(cc.charCodeAt(0)+cc.charCodeAt(1))%PAL.length];
+   s+=i%2?`<circle cx="${px}" cy="${py}" r="7.5" fill="${col}" stroke="#fff" stroke-width="1.5"/>`:`<rect x="${px-8}" y="${py-6}" width="16" height="12" rx="2.5" fill="${col}" stroke="#fff" stroke-width="1.5"/>`;
+   s+=`<text x="${px}" y="${py+2.5}" font-size="6.5" text-anchor="middle" font-family="Rubik" font-weight="800" fill="${col==='#f4f1e6'||col==='#fdd835'?'#222':'#fff'}">${cc}</text>`});
+  s+=`<rect x="${X-rx*.85}" y="${cy-ry*.95}" width="0" height="0"/>`;
+ }
+ // Bauchtasche
+ if(pack){
+  s+=`<path d="M${X+34} 154 L${X-rx*.7} ${cy+18}" stroke="#222" stroke-width="5"/>`;
+  s+=`<rect x="${X-rx*.95}" y="${cy+8}" width="40" height="24" rx="11" fill="#2b2b2b"/><path d="M${X-rx*.95+6} ${cy+16}h28" stroke="#ff5a36" stroke-width="3"/><circle cx="${X-rx*.95+34}" cy="${cy+22}" r="2" fill="#bbb"/>`;
+ }
+ s+=`</g>`;
+ // Schal
+ if(L>=2){
+  s+=`<rect x="${X-28}" y="134" width="56" height="16" rx="8" fill="${c1}"/>`;
+  for(let i=0;i<5;i++)s+=`<rect x="${X-22+i*11}" y="134" width="5" height="16" fill="${c2}"/>`;
+  s+=`<g transform="rotate(9 ${X+12} 146)"><rect x="${X+4}" y="144" width="15" height="44" rx="3" fill="${c1}"/><rect x="${X+4}" y="156" width="15" height="6" fill="${c2}"/><rect x="${X+4}" y="172" width="15" height="6" fill="${c2}"/><path d="M${X+6} 188v7M${X+10} 188v7M${X+14} 188v7M${X+18} 188v7" stroke="${c2}" stroke-width="2"/></g>`;
+ }
+ // Medaille
+ if(S.won)s+=`<path d="M${X-12} 150 L${X} 178 L${X+12} 150" stroke="${c2}" stroke-width="4" fill="none"/><circle cx="${X}" cy="184" r="11" fill="#ffd84d" stroke="#b8860b" stroke-width="2.5"/><path d="M${X-5} 184l4 4 7-8" stroke="#7a5200" stroke-width="2.5" fill="none"/>`;
+ // Hände + Items
+ if(wurst)s+=`<path d="M${lh.x-26} ${lh.y-4}h52l-6 14h-40z" fill="#e8dcc0" stroke="#b9a984"/><rect x="${lh.x-22}" y="${lh.y-14}" width="44" height="13" rx="6.5" fill="#8b4513"/><path d="M${lh.x-16} ${lh.y-8}l6-3 6 3 6-3 6 3 6-3 6 3" stroke="#e3b505" stroke-width="2.2" fill="none"/>`;
+ s+=`<circle cx="${lh.x+1}" cy="${lh.y}" r="10" fill="${sk}" stroke="${skD}"/>`;
+ if(phone)s+=`<g transform="rotate(-8 ${rh.x} ${rh.y-16})"><rect x="${rh.x-11}" y="${rh.y-42}" width="22" height="38" rx="4" fill="#111"/><rect x="${rh.x-9}" y="${rh.y-39}" width="18" height="30" rx="2" fill="#2fbf71"/><text x="${rh.x}" y="${rh.y-19}" font-size="12" text-anchor="middle" fill="#fff" font-family="Rubik" font-weight="800">F</text><rect x="${rh.x-6}" y="${rh.y-14}" width="12" height="2" rx="1" fill="#fff8"/></g>`;
+ if(beerH)s+=`<path d="M${rh.x-13} ${rh.y-44} h26 l-3 40 h-20z" fill="#ffc531" stroke="#fff" stroke-width="2"/><path d="M${rh.x-10} ${rh.y-36}h20" stroke="#ffffff55" stroke-width="2"/><circle cx="${rh.x-4}" cy="${rh.y-22}" r="1.6" fill="#fff9"/><circle cx="${rh.x+4}" cy="${rh.y-14}" r="1.2" fill="#fff9"/><path d="M${rh.x-15} ${rh.y-44} q4 -9 10 -4 q4 -7 10 -1 q7 -3 8 5z" fill="#fff"/>`;
+ s+=`<circle cx="${rh.x}" cy="${rh.y}" r="10" fill="${sk}" stroke="${skD}"/>`;
+ // Kopf
+ s+=`<ellipse cx="${X-38}" cy="104" rx="7" ry="10" fill="${skD}"/><ellipse cx="${X+38}" cy="104" rx="7" ry="10" fill="${skD}"/>`;
+ if(b>55)s+=`<ellipse cx="${X}" cy="${134+b*.03}" rx="${22+b*.08}" ry="${7+b*.05}" fill="url(#${p}sk)" stroke="${skD}" stroke-width="1"/>`;
+ s+=`<ellipse cx="${X}" cy="100" rx="${38+b*.04}" ry="40" fill="url(#${p}sk)"/>`;
+ if(b>30)s+=`<ellipse cx="${X-22}" cy="112" rx="8" ry="5" fill="#ff7b6b" opacity="${Math.min(.65,b/120)}"/><ellipse cx="${X+22}" cy="112" rx="8" ry="5" fill="#ff7b6b" opacity="${Math.min(.65,b/120)}"/>`;
+ // Bart
+ if(L>=4&&L<12)s+=`<path d="M${X-36} 106 Q${X-34} 138 ${X} 141 Q${X+34} 138 ${X+36} 106 Q${X+30} 128 ${X} 131 Q${X-30} 128 ${X-36} 106Z" fill="#5a3a22" opacity="${.18+L*.02}"/>`;
+ if(L>=12){const by=L>=16?168:150;s+=`<path d="M${X-38} 102 Q${X-40} ${by-8} ${X} ${by} Q${X+40} ${by-8} ${X+38} 102 Q${X+32} 128 ${X+14} 124 Q${X} 132 ${X-14} 124 Q${X-32} 128 ${X-38} 102Z" fill="${beardC}"/><path d="M${X-20} 134q4 10 0 18M${X+20} 134q-4 10 0 18M${X} 138v${by-146}" stroke="#00000033" stroke-width="2" fill="none"/>`}
+ // Augen
+ const ew=L>=17?6:7;
+ s+=`<ellipse cx="${X-15}" cy="96" rx="${ew}" ry="8" fill="#fff"/><ellipse cx="${X+15}" cy="96" rx="${ew}" ry="8" fill="#fff"/>`;
+ s+=`<circle cx="${X-14}" cy="97" r="3.8" fill="#3b2a1a"/><circle cx="${X+16}" cy="97" r="3.8" fill="#3b2a1a"/><circle cx="${X-13}" cy="95.5" r="1.3" fill="#fff"/><circle cx="${X+17}" cy="95.5" r="1.3" fill="#fff"/>`;
+ if(S.energy<35)s+=`<path d="M${X-22} 104q7 4 14 0M${X+8} 104q7 4 14 0" stroke="#a0704a" stroke-width="1.6" fill="none"/>`;
+ s+=`<g class="lid"><ellipse cx="${X-15}" cy="96" rx="${ew+1}" ry="9" fill="${sk}"/><ellipse cx="${X+15}" cy="96" rx="${ew+1}" ry="9" fill="${sk}"/></g>`;
+ const bw=3+L*.18;
+ s+=`<path d="M${X-24} ${84-(L>=10?0:2)} Q${X-15} ${79} ${X-6} 85" stroke="${hairC}" stroke-width="${bw}" fill="none" stroke-linecap="round"/><path d="M${X+6} 85 Q${X+15} 79 ${X+24} ${84-(L>=10?0:2)}" stroke="${hairC}" stroke-width="${bw}" fill="none" stroke-linecap="round"/>`;
+ // Nase
+ s+=`<ellipse cx="${X}" cy="109" rx="${6+b*.02}" ry="5.5" fill="${skD}"/>`;
+ if(S.beer>8)s+=`<ellipse cx="${X}" cy="109.5" rx="5" ry="4.5" fill="#e0605a" opacity="${Math.min(.75,S.beer/70)}"/>`;
+ // Schnurrbart
+ if(L>=8)s+=`<path d="M${X-17} 118 Q${X-8} 110 ${X} 115 Q${X+8} 110 ${X+17} 118 Q${X+8} 122 ${X} 118 Q${X-8} 122 ${X-17} 118Z" fill="${beardC}"/>`;
+ // Mund
+ if(L>=10)s+=`<path d="M${X-12} 121 Q${X} 136 ${X+12} 121Z" fill="#7a1f12"/><rect x="${X-8}" y="121" width="16" height="4" rx="1.5" fill="#fff"/>`;
+ else s+=`<path d="M${X-11} 122 Q${X} 131 ${X+11} 122" stroke="#7a2e1a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ // Klobasa-Reste im Gesicht
+ const fs=[[-8,128,'#7a3e1d'],[10,127,'#e3b505'],[-15,120,'#e3b505'],[16,119,'#7a3e1d'],[2,133,'#b71c1c'],[-22,126,'#7a3e1d'],[22,128,'#e3b505'],[-4,124,'#e3b505'],[6,139,'#7a3e1d'],[-12,137,'#b71c1c'],[26,112,'#e3b505'],[-27,114,'#7a3e1d']].slice(0,Math.min(12,Math.floor(S.klob/2.5)));
+ fs.forEach(([dx,y,c],i)=>s+=`<ellipse cx="${X+dx}" cy="${y}" rx="${2.6+i%3*.7}" ry="${2+i%2*.6}" fill="${c}"/>`);
+ // Haare / Kappe
+ if(cap){
+  s+=`<path d="M${X-39} 88 Q${X-38} 52 ${X} 52 Q${X+38} 52 ${X+39} 88Z" fill="${c1}"/><path d="M${X-36} 80 Q${X} 70 ${X+36} 80" stroke="${c2}" stroke-width="4" fill="none"/><circle cx="${X}" cy="53" r="4" fill="${c2}"/><circle cx="${X}" cy="68" r="7" fill="${c2}"/>`;
+  s+=`<path d="M${X-6} 84 Q${X+30} 78 ${X+58} 90 Q${X+30} 94 ${X-6} 92Z" fill="${c1}" stroke="#0003"/>`;
+  s+=`<path d="M${X-38} 90q-3 10 2 16" stroke="${hairC}" stroke-width="5" fill="none"/>`;
+ }else if(bald){
+  s+=`<path d="M${X-38} 98 Q${X-42} 78 ${X-32} 72 L${X-30} 96Z M${X+38} 98 Q${X+42} 78 ${X+32} 72 L${X+30} 96Z" fill="${hairC}"/><ellipse cx="${X-10}" cy="70" rx="14" ry="7" fill="#fff" opacity=".35"/>`;
+ }else if(recede){
+  s+=`<path d="M${X-38} 98 Q${X-42} 66 ${X-26} 62 L${X-20} 76 Q${X-30} 80 ${X-32} 96Z M${X+38} 98 Q${X+42} 66 ${X+26} 62 L${X+20} 76 Q${X+30} 80 ${X+32} 96Z M${X-10} 62 Q${X} 56 ${X+10} 62 Q${X+4} 72 ${X} 74 Q${X-4} 72 ${X-10} 62Z" fill="${hairC}"/><ellipse cx="${X-16}" cy="70" rx="9" ry="5" fill="#fff" opacity=".3"/>`;
+ }else{
+  s+=`<path d="M${X-40} 96 Q${X-44} 56 ${X} 54 Q${X+44} 56 ${X+40} 96 Q${X+34} 74 ${X+14} 72 Q${X+4} 80 ${X-6} 72 Q${X-24} 70 ${X-40} 96Z" fill="${hairC}"/><path d="M${X-20} 60q8 6 18 2M${X+4} 60q8 6 16 4" stroke="#6b4a30" stroke-width="2" fill="none"/>`;
+ }
+ if(sun){const sy=cap?72:66;s+=`<rect x="${X-30}" y="${sy}" width="24" height="12" rx="5" fill="#1b1b1b"/><rect x="${X+6}" y="${sy}" width="24" height="12" rx="5" fill="#1b1b1b"/><path d="M${X-6} ${sy+5}h12" stroke="#1b1b1b" stroke-width="3"/><path d="M${X-26} ${sy+3}l6 0" stroke="#ffffff66" stroke-width="2"/>`}
+ if(hoodie)s+=`<path d="M${X-38} 106 Q${X-44} 130 ${X-8} 160M${X+38} 106 Q${X+44} 130 ${X+8} 160" stroke="#f4f4f4" stroke-width="2.2" fill="none"/><circle cx="${X-38}" cy="106" r="4" fill="#fff"/><circle cx="${X+38}" cy="106" r="4" fill="#fff"/>`;
+ // Schweiß
+ if(S.energy<30)s+=`<path d="M${X+30} 74q4 7 0 10q-4-3 0-10z" fill="#9fd8ff"/><path d="M${X-34} 80q3 6 0 8q-3-2 0-8z" fill="#9fd8ff"/>`;
+ return s+`</svg>`;
+}
+function lookTags(){
+ const L=S.lvl,t=[];
+ t.push(L<2?'Hoodie + Kopfhörer':'Trikot '+esc(S.club));
+ if(L>=2)t.push('Vereinsschal');
+ if(L>=4&&L<13)t.push('Kappe');
+ if(L>=4)t.push(L>=12?'Vollbart':L>=8?'Schnauzer':'Dreitagebart');
+ if(has('bauch')||L>=5)t.push('Bauchtasche');
+ if(L>=5)t.push('Cargo-Shorts');
+ if(L>=9)t.push('Socken in Sandalen');
+ if(has('kutte')||L>=10)t.push('Kutte, '+cset().size+' Aufnäher');
+ if(L>=14)t.push(L>=18?'Glatze':'Geheimratsecken');
+ if(S.klob>=5)t.push('Klobasa im Gesicht');
+ return t.map(x=>`<span class="tag">${x}</span>`).join('');
+}
+
+/* =============== RENDER =============== */
+const wage=()=>Math.round((35+S.lvl*12)*(has('ehren')?1.25:1));
+function render(){
+ $('hDay').textContent='Tag '+S.day;
+ const m=$('hMoney');m.textContent=eur(S.money);m.classList.toggle('neg',S.money<0);
+ $('ava').innerHTML=avatar('h');
+ $('nmTxt').textContent=(S.name||'Hopper')+' · Fan von '+(S.club||'?');
+ $('lvTxt').textContent='Level '+S.lvl+(S.lvl>=MAXL?' · MAX':'');
+ $('tiTxt').textContent=T[S.lvl];
+ const lo=XP[S.lvl],hi=XP[Math.min(MAXL,S.lvl+1)];
+ $('xpBar').style.width=(S.lvl>=MAXL?100:cl((S.xp-lo)/(hi-lo)*100))+'%';
+ $('xpTxt').textContent=S.lvl>=MAXL?S.xp+' XP · Maximum':S.xp+' / '+hi+' XP';
+ $('look').innerHTML=lookTags();
+ $('sEn').textContent=Math.round(S.energy);$('enBar').style.width=S.energy+'%';
+ $('sBe').textContent=Math.round(S.belly)+' %';$('beBar').style.width=S.belly+'%';
+ $('sRe').textContent=Math.round(S.rep);$('reBar').style.width=S.rep+'%';
+ $('sGr').textContent=nG()+'/'+G.length;$('sLp').textContent=cset().size;$('sKl').textContent=S.klob;
+ $('workSub').innerHTML='+'+wage()+' €<br>−25 Energie';
+ $('wurstSub').innerHTML='+'+Math.round(wage()*.6)+' €, Klobasa<br>−15 Energie';
+ $('bWork').disabled=S.energy<25;$('bWurst').disabled=S.energy<15;
+ $('tip').innerHTML=tip();
+ renderTravel();renderBook();renderAch();renderShop();
+}
+function tip(){
+ if(S.money<0)return '<b>Schulden!</b> Die Hopperkasse hat dich ins Minus gedrückt. Erst arbeiten, dann wieder reisen.';
+ if(S.energy<20)return '<b>Platt wie die Ascheplatz-Linien.</b> Erst mal pennen oder einen Energydrink kaufen.';
+ if(S.won)return '<b>Du bist ein ultimativer Groundhopper.</b> Bierbauch: check. Klobasa im Gesicht: check. Jetzt noch alle Grounds und Platz 1 der Rangliste?';
+ if(S.lvl>=MAXL)return '<b>Das Finale ruft:</b> La Paz, 3.600 m. Nur wer dort ankommt, wird ultimativer Groundhopper.';
+ if(!S.trips)return '<b>Willkommen, Futbology-User.</b> Bisher hast du Grounds nur in der App abgehakt. Zeit für echte Spiele: Fang beim Dorfteich an.';
+ const nx=G.find(g=>g.l<=S.lvl&&!counted(g)),nl=G.find(g=>g.l>S.lvl),nm=M.find(m=>m.l>S.lvl);
+ return (nx?'<b>Nächster Ground:</b> '+nx.n+'. ':'<b>Alles abgehakt, was dein Level hergibt.</b> Zweitbesuche und Minispiele bringen weiter XP. ')+(nm?'Ab Level '+nm.l+' gibt es: '+nm.n+'.':'');
+}
+const FL=[['open','Offen'],['all','Alle'],['de','Deutschland'],['eu','Europa'],['welt','Welt'],['done','Abgehakt']];
+function renderTravel(){
+ $('filt').innerHTML=FL.map(([k,n])=>`<button data-f="${k}" class="${filter===k?'on':''}">${n}</button>`).join('');
+ const list=G.filter(g=>filter==='all'?1:filter==='open'?!counted(g):filter==='done'?counted(g):region(g)===filter);
+ $('gCount').textContent=list.length+' Grounds · '+nG()+' von '+G.length+' gezählt';
+ $('gList').innerHTML=list.map(g=>{
+  const lock=g.l>S.lvl,st=S.vis[g.id],[rn,rc]=R[g.r];
+  const badge=st==='full'?'<span class="tag" style="color:var(--ok)">Gezählt</span>':st==='half'?'<span class="tag" style="color:var(--ok)">Gezählt (2. HZ)</span>':st==='kicked'?'<span class="tag" style="color:var(--bad)">Rausgeworfen</span>':'';
+  return `<div class="gc${lock?' lock':''}"><div class="rs" style="background:${rc}"></div><div><h3>${g.n}</h3><p>${g.p}</p><div class="meta"><span class="tag" style="color:${rc}">${rn}</span><span class="tag">${CN[g.cc]}</span><span class="tag">${km(g.d)}</span><span class="tag">${g.x} XP</span>${g.isl?'<span class="tag">Insel</span>':''}${g.h>=.35?'<span class="tag" style="color:var(--bad)">Hexenkessel</span>':''}${badge}</div></div>${lock?`<span class="tag">ab Lvl ${g.l}</span>`:`<button class="btn" data-g="${g.id}">${counted(g)?'Nochmal':'Planen'}</button>`}</div>`;
+ }).join('')||'<p class="small">Hier ist nichts. Anderen Filter wählen.</p>';
+}
+function renderBook(){
+ const cs=cset(),ks=new Set([...cs].map(kont));
+ $('bkSum').innerHTML=[['Grounds',nG()+'/'+G.length],['Länder',cs.size+'/'+Object.keys(CN).length],['Kontinente',ks.size+'/5'],['Kilometer',Math.round(S.km).toLocaleString('de-DE')],['Rauswürfe',S.kicks],['Ausfälle',S.fails]].map(([a,b])=>`<div class="st"><span class="small">${a}</span><b>${b}</b></div>`).join('');
+ $('flags').innerHTML=Object.entries(CN).map(([cc,n])=>`<span class="tag${cs.has(cc)?' got':''}">${n}</span>`).join('');
+ const sv=Object.entries(S.souv);
+ $('souv').innerHTML=sv.length?sv.map(([k,v])=>`<span class="tag got">${v}× ${k}</span>`).join(''):'<span class="small">Noch leer. Jeder neue Ground bringt ein Souvenir.</span>';
+ $('bList').innerHTML=G.map(g=>{
+  const st=S.vis[g.id],rc=R[g.r][1];
+  const seal=st==='full'?`<span class="seal" style="color:${rc}">GEZÄHLT</span>`:st==='half'?`<span class="seal" style="color:${rc}">2. HZ</span>`:st==='kicked'?`<span class="seal" style="color:var(--bad)">RAUS</span>`:'';
+  return `<div class="stamp${st?' got':''}" style="${st?'border-color:'+rc:''}"><h3>${st?g.n:'???'}</h3><p>${CN[g.cc]} · ${R[g.r][0]}${st?'':' · ab Lvl '+g.l}</p>${seal}</div>`;
+ }).join('');
+}
+/* =============== ERFOLGE =============== */
+const A=[
+ ['first','Raus aus der App','Ersten echten Ground gezählt',()=>nG()>=1,30,20],
+ ['g5','Wochenend-Hopper','5 Grounds',()=>nG()>=5,60,40],
+ ['g15','Stammgast im Regio','15 Grounds',()=>nG()>=15,150,80],
+ ['g30','Groundbook dick wie ein Bierbauch','30 Grounds',()=>nG()>=30,300,150],
+ ['g45','Fast alles gesehen','45 Grounds',()=>nG()>=45,500,250],
+ ['gall','Komplett','Alle Grounds gezählt',()=>nG()>=G.length,1000,500],
+ ['lp5','Grenzgänger','5 Länderpunkte',()=>cset().size>=5,120,60],
+ ['lp15','Reisepass voll','15 Länderpunkte',()=>cset().size>=15,300,150],
+ ['k3','Drei Kontinente','Grounds auf 3 Kontinenten',()=>new Set([...cset()].map(kont)).size>=3,300,150],
+ ['k5','Weltenbummler','Grounds auf 5 Kontinenten',()=>new Set([...cset()].map(kont)).size>=5,600,300],
+ ['isl','Inselkönig','Alle Insel-Grounds',()=>G.filter(g=>g.isl).every(counted),250,100],
+ ['leg','Legendensammler','Alle legendären Grounds',()=>G.filter(g=>g.r==='l').every(counted),600,300],
+ ['kick3','Persona non grata','3-mal rausgeworfen',()=>S.kicks>=3,80,0],
+ ['fail10','Störung im Betriebsablauf','10 Ausfälle erlebt',()=>S.fails>=10,100,30],
+ ['belly','Bierbauch Deluxe','Bierbauch auf 100 %',()=>S.belly>=100,150,0],
+ ['klob50','Klobasa-Gesicht','50 Klobasa gegessen',()=>S.klob>=50,150,0],
+ ['mg','Imbiss-Profi','25 Punkte im Halbzeit-Imbiss',()=>S.best>=25,120,40],
+ ['l10','Kutten-Reife','Level 10 erreicht',()=>S.lvl>=10,0,150],
+ ['l20','Endstufe','Level 20 erreicht',()=>S.lvl>=20,0,400],
+ ['rank1','Nummer 1','Platz 1 der Hopper-Rangliste',()=>pts()>NPC[NPC.length-1][1],500,500]
+];
+let toastQ=Promise.resolve();
+function toast(t){toastQ=toastQ.then(async()=>{const d=document.createElement('div');d.className='toast';d.innerHTML=t;document.body.appendChild(d);await sleep(2600);d.remove()})}
+function checkAch(){
+ A.forEach(([id,n,,f,xp,m])=>{if(!S.ach.includes(id)&&f()){S.ach.push(id);S.xp+=xp;S.money+=m;toast('Erfolg: '+n+(xp?' · +'+xp+' XP':'')+(m?' · +'+m+' €':''))}});
+}
+function renderAch(){
+ const me=[S.name||'Du',pts(),1],all=[...NPC.map(([n,p])=>[n,p,0]),me].sort((a,b)=>b[1]-a[1]);
+ $('rank').innerHTML=all.map((r,i)=>`<div class="rk${r[2]?' me':''}"><b>${i+1}</b><span>${esc(r[0])}</span><b>${r[1]} P</b></div>`).join('')+'<p class="small" style="margin:4px 0 0">Punkte: 10 pro Ground, 15 pro Länderpunkt, 5 pro Level.</p>';
+ $('achCount').textContent=S.ach.length+' von '+A.length+' freigeschaltet';
+ $('achList').innerHTML=A.map(([id,n,d,,xp,m])=>{const got=S.ach.includes(id);return `<div class="ach${got?' got':''}"><div class="ic">${got?'✓':'?'}</div><div><h3>${n}</h3><p>${d}</p></div><span class="tag">${xp?'+'+xp+' XP':''}${xp&&m?' · ':''}${m?'+'+m+' €':''}</span></div>`}).join('');
+}
+function renderShop(){
+ $('cList').innerHTML=C.map(c=>`<div class="pk"><div><h3>${c.n}</h3><p>${c.p}</p></div><button class="btn" data-c="${c.id}" ${S.money<c.c?'disabled':''}>${c.c} €</button></div>`).join('');
+ $('pList').innerHTML=P.map(p=>{const own=has(p.id),lock=p.l>S.lvl;return `<div class="pk"><div><h3>${p.n}</h3><p>${p.p}</p></div>${own?'<span class="tag" style="color:var(--ok)">Hast du</span>':lock?`<span class="tag">ab Lvl ${p.l}</span>`:`<button class="btn" data-p="${p.id}" ${S.money<p.c?'disabled':''}>${p.c} €</button>`}</div>`}).join('');
+}
+
+/* =============== MODAL =============== */
+function ask(title,html,choices,kind){
+ return new Promise(res=>{
+  $('modCard').innerHTML=(kind?`<span class="kind">${kind}</span>`:'')+`<h2>${title}</h2><div class="txt">${html}</div><div class="ch">${choices.map((c,i)=>`<button class="btn${c.alt?' alt':''}" data-i="${i}" ${c.dis?'disabled':''}>${c.t}${c.s?`<small>${c.s}</small>`:''}</button>`).join('')}</div>`;
+  $('mod').hidden=false;$('modCard').scrollTop=0;
+  $('modCard').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{$('mod').hidden=true;res(+b.dataset.i)});
+ });
+}
+const info=(t,h,btn='Weiter',kind)=>ask(t,h,[{t:btn}],kind);
+
+/* =============== REISE =============== */
+const hours=(g,m)=>g.d/m.v+(m.ty==='flug'?2:0)+(m.ty==='faehre'?1.5:0);
+const tCost=(g,m)=>{let k=m.k;if(m.ty==='zug'||m.ty==='faehre'){if(has('bc100'))k=m.ty==='zug'?0:k*.5;else if(has('bc'))k*=.5}return Math.round(g.d*k+m.fx+(has('ehren')?0:g.t))};
+const tEn=(g,m)=>Math.round(Math.min(70,8+hours(g,m)*2.6)*(m.ty==='rad'?1.8:1)*(m.sl?.5:1)*(has('kuehl')?.75:1));
+const dMul=()=>Math.max(.4,1-S.lvl*.03)*(has('navi')?.75:1);
+const buffer=()=>2+(S.lvl>=10?1:0);
+function modeOk(g,m){
+ if(m.l>S.lvl)return 'ab Level '+m.l;
+ if(g.d>m.mx)return 'zu weit';
+ if(g.isl&&!['faehre','flug'].includes(m.ty))return 'Insel, nur Fähre oder Flug';
+ if(m.ty==='faehre'&&!g.isl)return 'nur für Inseln';
+ return '';
+}
+async function plan(g){
+ const ms=M.map(m=>{
+  const c=tCost(g,m),e=tEn(g,m);let why=modeOk(g,m);
+  if(!why){if(S.money<0)why='erst Schulden abarbeiten';else if(S.money<c)why='zu teuer';else if(S.energy<e)why='zu müde'}
+  return {m,why,t:m.n+(why?' · '+why:''),s:fmtH(hours(g,m))+' · '+eur(c)+' · −'+e+' Energie · '+Math.round(m.f*100)+' % Ausfall',dis:!!why,alt:true};
+ }).filter(o=>!o.why||!/^(zu weit|nur für Inseln|Insel)/.test(o.why));
+ const i=await ask(g.n,`<p>${g.p}</p><p class="small">${CN[g.cc]} · ${km(g.d)} · Ticket ${has('ehren')?'frei':g.t+' €'} · ${counted(g)?'Zweitbesuch: 30 % XP':g.x+' XP'}${g.h>=.35?' · Achtung, Hexenkessel':''}</p>`,[...ms,{t:'Abbrechen'}],'Reise planen');
+ if(i<ms.length)trip(g,ms[i].m);
+}
+const VEH={
+ zug:'<svg viewBox="0 0 64 40"><rect x="2" y="6" width="58" height="26" rx="8" fill="#e8e8e8"/><rect x="2" y="22" width="58" height="5" fill="#ff5a36"/><rect x="8" y="11" width="10" height="8" rx="2" fill="#4fb3ff"/><rect x="22" y="11" width="10" height="8" rx="2" fill="#4fb3ff"/><rect x="36" y="11" width="10" height="8" rx="2" fill="#4fb3ff"/><path d="M50 10h6a4 4 0 0 1 4 4v4h-10z" fill="#4fb3ff"/><circle cx="14" cy="34" r="4" fill="#222"/><circle cx="48" cy="34" r="4" fill="#222"/></svg>',
+ bus:'<svg viewBox="0 0 64 40"><rect x="2" y="4" width="58" height="28" rx="6" fill="#7ac943"/><rect x="6" y="9" width="44" height="10" rx="2" fill="#dff"/><rect x="52" y="9" width="6" height="14" rx="2" fill="#dff"/><circle cx="14" cy="34" r="5" fill="#222"/><circle cx="48" cy="34" r="5" fill="#222"/></svg>',
+ auto:'<svg viewBox="0 0 64 40"><rect x="2" y="8" width="56" height="24" rx="6" fill="#f4f1e6"/><rect x="40" y="12" width="14" height="10" rx="2" fill="#4fb3ff"/><rect x="8" y="14" width="26" height="6" fill="#ff5a36"/><circle cx="14" cy="34" r="5" fill="#222"/><circle cx="46" cy="34" r="5" fill="#222"/></svg>',
+ flug:'<svg viewBox="0 0 64 40"><path d="M4 22 Q10 16 50 17 Q60 18 60 21 Q60 24 50 25 L10 25Z" fill="#f4f1e6"/><path d="M26 18 L38 4 L44 4 L36 18Z M26 24 L38 36 L44 36 L36 24Z" fill="#ffd84d"/><path d="M6 21 L2 12 L8 12 L14 19Z" fill="#ff5a36"/></svg>',
+ faehre:'<svg viewBox="0 0 64 40"><path d="M4 22h56l-8 12H12z" fill="#f4f1e6"/><rect x="16" y="10" width="30" height="12" rx="2" fill="#ff5a36"/><rect x="22" y="2" width="8" height="8" fill="#333"/><path d="M0 36q8-4 16 0t16 0 16 0 16 0" stroke="#4fb3ff" stroke-width="3" fill="none"/></svg>',
+ rad:'<svg viewBox="0 0 64 40"><circle cx="14" cy="28" r="10" fill="none" stroke="#f4f1e6" stroke-width="3"/><circle cx="50" cy="28" r="10" fill="none" stroke="#f4f1e6" stroke-width="3"/><path d="M14 28l12-14h16l8 14M26 14l8 14h8M40 10h6" stroke="#ff5a36" stroke-width="3" fill="none"/></svg>'
+};
+let logEl;
+const log=t=>{const d=document.createElement('div');d.innerHTML=t;logEl.prepend(d)};
+async function move(p){$('veh').style.left=`calc(28px + (100% - 56px) * ${p})`;await sleep(1100)}
+const FLAV=['Alles pünktlich. Verdächtig.','Du checkst die Aufstellung in der App.','Mitreisender erzählt von seinem 400. Ground.','Landschaft. Sehr viel Landschaft.','Jemand im Abteil isst Thunfisch aus der Dose.','Du planst schon die Rückfahrt. Und die nächste Tour.','WLAN im Zug: theoretisch vorhanden.','Ein Kind fragt, warum du einen Schal trägst. Im Juli.','Du sortierst gedanklich dein Groundbook.','Durchsage auf Englisch, die niemand versteht.'];
+
+async function trip(g,m){
+ const h=hours(g,m),c=tCost(g,m),e=tEn(g,m);
+ S.money-=c;S.energy=cl(S.energy-e);S.day+=Math.max(1,Math.ceil(h/10));S.trips++;S.km+=g.d*2;
+ if(m.sl)S.energy=cl(S.energy+15);
+ if(m.ty==='flug'&&has('lounge'))S.energy=cl(S.energy+25);
+ render();
+ logEl=$('tLog');logEl.innerHTML='';
+ $('tKind').textContent=m.n;$('tTo').textContent=g.n;$('tInfo').textContent=fmtH(h)+' · Puffer '+buffer()+' h';
+ $('veh').innerHTML=VEH[m.ty]||VEH.zug;$('veh').style.transition='none';$('veh').style.left='28px';
+ $('trip').hidden=false;await sleep(60);$('veh').style.transition='';
+ log(`Abfahrt nach ${CN[g.cc]}. −${eur(c)}, −${e} Energie.`);
+ let delay=0,kasse=false;
+ const rolls=Math.min(4,1+Math.floor(h/3.5));
+ for(let i=0;i<rolls;i++){
+  await move((i+.6)/(rolls+.2));
+  const r=rnd(),good=.12+S.rep/600;
+  if(r<m.f){const d=await failEv(m);delay+=d;S.fails++;log(d>0?`Verspätung +${fmtH(d)} (gesamt ${fmtH(delay)})`:'Glück gehabt, keine Verspätung.')}
+  else if(!kasse&&r<m.f+.14){kasse=true;await kasseEv()}
+  else if((m.ty==='zug'||m.ty==='bus')&&r<m.f+.24){const ok=await sprint();if(!ok){delay+=1.5*dMul();log('Anschluss verpasst: +'+fmtH(1.5*dMul()))}else log('Anschluss im letzten Moment erwischt.')}
+  else if(r<m.f+.24+good)await goodEv();
+  else if(r<m.f+.36+good)await miscEv(g);
+  else log(pick(FLAV));
+  render();
+ }
+ await move(1);
+ // Ankunft
+ let st='full',mul=1;
+ if(delay>buffer()+3)st='miss';else if(delay>buffer()){st='half';mul=.5}
+ if(st==='miss'){await info('Anpfiff verpasst','<p>Du kommst an, als das Flutlicht ausgeht. Die Tore sind zu, der Platzwart grinst. Dieser Ground zählt nicht.</p>','Mist.','Ankunft');return finish(g,'miss',.1,null)}
+ if(g.r==='c'&&rnd()<.07){await info('Spielabsage','<p>Ein Zettel am Tor: „Platz unbespielbar“. Drei Tage Regen, ein Rasen wie ein Moor. Der Ground zählt nicht.</p>','Na super.','Ankunft');return finish(g,'miss',.15,null)}
+ if(g.t>=25&&rnd()<.22){const ok=await soldOut(g);if(!ok)return finish(g,'miss',.1,null)}
+ if(st==='half')await info('Zur 2. Halbzeit da','<p>Verspätung '+fmtH(delay)+'. Du siehst die zweite Hälfte. Nach Hopper-Ehrenkodex zählt der Ground, aber nur mit halben XP.</p>','Immerhin','Ankunft');
+ let fr=g.h*(has('regen')?.6:1)*(g.cc!=='DE'&&has('dolm')?.75:1);
+ if(rnd()<fr){const ok=await fanEv(g);if(!ok){st='kicked';mul=.25;S.kicks++}}
+ let mg=null;
+ if(st!=='kicked'){
+  const i=await ask('Halbzeit!','<p>Die Imbissbude ruft. Klobasa, Bier und eine Heimkurve, die gern mit Bechern wirft.</p>',[{t:'Imbiss stürmen',s:'Minispiel: Bonus-XP, Energie, Bierbauch'},{t:'Lieber Fotos von der Tribüne',s:'+3 Hopper-Ruf',alt:true}],'Im Stadion');
+  if(i===0)mg=await minigame();else S.rep=cl(S.rep+3);
+ }
+ finish(g,st,mul,mg);
+}
+
+async function finish(g,st,mul,mg){
+ const again=counted(g),newC=(st==='full'||st==='half')&&!cset().has(g.cc);
+ let base=g.x*(again?.3:1)*mul*(has('kutte')?1.2:1),bonus=0;const lines=[];
+ if(mg){bonus=mg.k*4+mg.b*3;S.klob+=mg.k;S.beer+=mg.b;belly(mg.k*1.2+mg.b*1.6);S.energy=cl(S.energy+mg.k*3+mg.b*2);S.best=Math.max(S.best,mg.k+mg.b);lines.push(['Klobasa / Bier',mg.k+' / '+mg.b]);if(mg.hit)lines.push(['Becher kassiert',mg.hit])}
+ belly(1.2);
+ if(newC){bonus+=40;lines.push(['Neuer Länderpunkt',CN[g.cc]+' · +40 XP'])}
+ const xp=Math.round(base+bonus);
+ const prev=S.vis[g.id],rank={full:3,half:2,kicked:1};
+ if(st!=='miss'&&(!prev||rank[st]>rank[prev]))S.vis[g.id]=st;
+ if((st==='full'||st==='half')&&!again){const sv=pick(SOUV);S.souv[sv]=(S.souv[sv]||0)+1;lines.push(['Souvenir',sv]);S.rep=cl(S.rep+(g.r==='l'?6:g.r==='e'?4:2))}
+ if(st==='kicked')S.rep=cl(S.rep-4);
+ lines.unshift(['Status',{full:'Ground gezählt',half:'Gezählt (2. Halbzeit)',kicked:'Rausgeworfen, zählt nicht',miss:'Nicht gezählt'}[st]]);
+ lines.push(['XP',(again&&st!=='miss'?'Zweitbesuch · ':'')+'+'+xp]);
+ $('trip').hidden=true;
+ await info(st==='kicked'?'Ab nach Hause':st==='miss'?'Heimfahrt':'Ground im Sack!',`<div class="res">${lines.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>`,'Zurück nach Hause','Bilanz');
+ await addXP(xp);
+ checkAch();await addXP(0);
+ if(g.id==='lapaz'&&(st==='full'||st==='half')&&!S.won){S.won=true;await win()}
+ save();render();
+}
+async function addXP(n){
+ S.xp+=n;
+ while(S.lvl<MAXL&&S.xp>=XP[S.lvl+1]){
+  S.lvl++;
+  const un=[...M.filter(m=>m.l===S.lvl).map(m=>'Verkehrsmittel: '+m.n),...G.filter(g=>g.l===S.lvl).map(g=>'Ground: '+g.n),...P.filter(p=>p.l===S.lvl).map(p=>'Kram: '+p.n)];
+  const lk={2:'Vereinsschal und Trikot',3:'Bier in der Hand',4:'Kappe und Dreitagebart',5:'Bauchtasche und Cargo-Shorts',6:'Klobasa in der Pappschale',8:'Schnauzer',9:'Socken in Sandalen',10:'Kutte mit Aufnähern, breites Grinsen',12:'Vollbart',13:'Sonnenbrille auf der Stirn',14:'Geheimratsecken',16:'Grauer Bart, länger',18:'Glatze'}[S.lvl];
+  belly(3);render();
+  await info('Level '+S.lvl+'!',`<div class="ava" style="max-width:170px;margin:0 auto 6px">${avatar('l')}</div><p>Du bist jetzt <b>${T[S.lvl]}</b>.</p>${lk?'<p class="small">Neuer Look: '+lk+'</p>':''}${un.length?'<div class="res">'+un.map(u=>`<div>${u}</div>`).join('')+'</div>':''}<p class="small">Verspätungen fallen jetzt ${Math.round((1-Math.max(.4,1-S.lvl*.03))*100)} % kürzer aus.</p>`,'Weiter hoppen','Aufstieg');
+ }
+}
+
+/* =============== EREIGNISSE =============== */
+async function failEv(m){
+ const dm=dMul();
+ const EV={
+  zug:[['Zugausfall!','Durchsage: „Wegen einer Störung im Betriebsablauf fällt dieser Zug heute aus.“ Natürlich.'],['Signalstörung','Der Zug steht seit 40 Minuten auf freier Strecke. Draußen grast ein Reh.'],['Lokführer fehlt','„Unser Triebfahrzeugführer ist noch im Anschlusszug.“ Der hat Verspätung.'],['Weichenstörung','Alles steht. Die Durchsage sagt „wenige Minuten“. Das sagt sie seit einer Stunde.']],
+  bus:[['Bus liegengeblieben','Der Fernbus steht mit Warnblinker auf dem Standstreifen. Der Fahrer telefoniert sehr laut.'],['Stau auf der A9','Zwölf Kilometer Stau. Hinter dir spielt jemand Schlager ohne Kopfhörer.']],
+  auto:[['Panne mit dem Sprinter','Rauch aus der Motorhaube. Fünf Hopper schauen ratlos hinein.'],['Vollsperrung','Umleitung über drei Dörfer, das Navi ist beleidigt.']],
+  flug:[['Flug annulliert','Der Flug wird gestrichen. Als Entschädigung gibt es einen 5-€-Gutschein.'],['Gate geändert','Gate B2 wird Gate F47. Das ist im anderen Terminal.']],
+  faehre:[['Sturm auf See','Windstärke 8. Die Fähre bleibt im Hafen, die Möwen lachen.']],
+  rad:[['Platten!','Glasscherbe, Reifen platt. Flickzeug liegt natürlich zu Hause.']]
+ };
+ const [t,d]=pick(EV[m.ty]);
+ const O={
+  zug:[{t:'Am Gleis warten',s:'+3 h',f:()=>3},{t:'Schienenersatzverkehr',s:'+1,5 h, −10 Energie',f:()=>{S.energy=cl(S.energy-10);return 1.5}},{t:'Taxi rufen',s:'−45 €, kaum Verspätung',c:45,f:()=>{S.money-=45;return .3}},{t:'Trampen',s:'Glückssache',f:()=>rnd()<.45+S.rep/400?.5:4}],
+  bus:[{t:'Abwarten',s:'+2,5 h',f:()=>2.5},{t:'Mitfahrgelegenheit',s:'−25 €, +0,5 h',c:25,f:()=>{S.money-=25;return .5}}],
+  auto:[{t:'Pannendienst rufen',s:'+2 h',f:()=>2},{t:'Selbst schrauben',s:'50 / 50',f:()=>rnd()<.5?0:3.5}],
+  flug:[{t:'Kostenlos umbuchen',s:'+5 h',f:()=>5},{t:'Neues Ticket kaufen',s:'−110 €, +1 h',c:110,f:()=>{S.money-=110;return 1}}],
+  faehre:[{t:'Auf ruhigere See warten',s:'+4 h',f:()=>4},{t:'Mit dem Fischkutter rüber',s:'−40 €, +1 h, dir wird schlecht',c:40,f:()=>{S.money-=40;S.energy=cl(S.energy-15);return 1}}],
+  rad:[{t:'Schieben',s:'+1,5 h, −15 Energie',f:()=>{S.energy=cl(S.energy-15);return 1.5}},{t:'Bus nehmen',s:'−8 €, +0,5 h',c:8,f:()=>{S.money-=8;return .5}}]
+ }[m.ty];
+ const i=await ask(t,`<p>${d}</p><p class="small">Deine Erfahrung verkürzt Verspätungen auf ${Math.round(dm*100)} %.</p>`,O.map(o=>({t:o.t,s:o.s,dis:o.c&&S.money<o.c,alt:true})),'Ärger unterwegs');
+ return O[i].f()*dm;
+}
+async function kasseEv(){
+ const x=Math.round((15+S.lvl*8)*(has('netz')?.5:1)*(1-S.rep/250));
+ const why=pick(['Sprit, Maut und den Schlüssel, den irgendwer in Polen verloren hat','die Bierkiste von der letzten Tour, die angeblich du leer gemacht hast','ein Strafzettel vom Sprinter, falsch geparkt vor einem Kreisliga-Ground','die Gruppenfahne, die beim letzten Auswärtsspiel verschwunden ist']);
+ const i=await ask('Die Hopperkasse ruft',`<p>Der Kassenwart eurer Hopper-Gruppe meldet sich: Nachzahlung für ${why}.</p><p><b>Forderung: ${x} €</b>. Ablehnen ist keine Option.</p>`,[{t:'Zähneknirschend zahlen',s:'−'+x+' €, +2 Ruf'},{t:'Diskutieren',s:'Halbe Summe oder Strafgebühr',alt:true}],'Hopperkasse');
+ let p=x;
+ if(i===0)S.rep=cl(S.rep+2);else p=rnd()<.4+S.rep/300?Math.round(x/2):Math.round(x*1.5);
+ S.money-=p;
+ log(`Hopperkasse: −${p} €${i===1?(p<x?' (gut verhandelt)':' (Strafgebühr fürs Meckern)'):''}`+(S.money<0?' · Du bist im Minus!':''));
+}
+async function goodEv(){
+ const ev=pick([
+  ['Ein Hopper aus Sachsen teilt seine Klobasa mit dir.',()=>{S.energy=cl(S.energy+15);S.klob++;belly(1.5)},'+15 Energie'],
+  ['Der Schaffner kontrolliert nicht. Die Kasse erstattet etwas.',()=>{S.money+=12},'+12 €'],
+  ['Wurstbude am Umsteigebahnhof, Bratwurst für 2 €.',()=>{S.money-=2;S.energy=cl(S.energy+10);S.klob++;belly(1.5)},'+10 Energie, −2 €'],
+  ['Du triffst einen Hopper mit 1.000 Grounds und lernst Schleichwege.',()=>{S.xp+=10},'+10 XP'],
+  ['Freibier vom Fanclub nebenan.',()=>{S.beer++;belly(2);S.rep=cl(S.rep+2)},'+2 Ruf'],
+  ['Pfandflaschen gesammelt.',()=>{S.money+=7},'+7 €'],
+  ['Im Abteil liegt ein altes Programmheft.',()=>{S.souv['Programmheft']=(S.souv['Programmheft']||0)+1},'Souvenir'],
+  ['Power-Nap im Abteil.',()=>{S.energy=cl(S.energy+12)},'+12 Energie']
+ ]);
+ ev[1]();log('<b>Glück:</b> '+ev[0]+' ('+ev[2]+')');
+}
+async function miscEv(g){
+ const r=rnd();
+ if(r<.35&&!has('power')){
+  const i=await ask('Akku leer','<p>Dein Handy ist tot. Kein Futbology-Check-in, keine Aufstellung, keine Fotos.</p>',[{t:'Steckdose im Bistro suchen',s:'−4 € für einen Kaffee, alles gut'},{t:'Analog bleiben',s:'−5 XP, +2 Ruf (echte Hopper brauchen kein Handy)',alt:true}],'Unterwegs');
+  if(i===0)S.money-=4;else{S.xp=Math.max(0,S.xp-5);S.rep=cl(S.rep+2)}
+  log(i===0?'Handy wieder bei 30 %.':'Groundbook-Eintrag mit Kugelschreiber.');
+ }else if(r<.6&&!has('bauch')){
+  const l=Math.min(Math.max(0,S.money),Math.round(10+rnd()*20));S.money-=l;
+  log(`<b>Taschendieb!</b> −${l} €. Eine Bauchtasche wäre jetzt praktisch.`);
+ }else{
+  const i=await ask('Wimpeltausch','<p>Ein Hopper aus Österreich will Wimpel tauschen. Er bietet einen seltenen Wimpel gegen einen Kasten Bier.</p>',[{t:'Tauschen',s:'−15 €, Souvenir, +3 Ruf',dis:S.money<15},{t:'Freundlich ablehnen',alt:true}],'Unterwegs');
+  if(i===0){S.money-=15;S.souv['Wimpel']=(S.souv['Wimpel']||0)+1;S.rep=cl(S.rep+3);log('Wimpel getauscht.')}
+ }
+}
+async function soldOut(g){
+ const pr=Math.round(g.t*(has('schwarz')?1.2:3));
+ const i=await ask('Ausverkauft!','<p>Am Kassenhäuschen hängt ein Schild: „Ausverkauft“. Draußen stehen ein paar Leute, die verdächtig viele Tickets haben.</p>',[{t:'Ticket vom Wiederverkäufer',s:'−'+pr+' €',dis:S.money<pr},{t:'Hopper-Kumpel anrufen',s:'Chance je nach Hopper-Ruf ('+Math.round(30+S.rep*.5)+' %)',alt:true},{t:'Aufgeben, Leinwand in der Kneipe',s:'Ground zählt nicht',alt:true}],'Ankunft');
+ if(i===0){S.money-=pr;return true}
+ if(i===1){const ok=rnd()<.3+S.rep/200;await info(ok?'Kontakte zahlen sich aus':'Mailbox',ok?'<p>Ein Kumpel hat noch eine Karte übrig. Zum normalen Preis.</p>':'<p>Niemand geht ran. Du schaust das Spiel durch einen Spalt im Zaun. Zählt leider nicht.</p>','Weiter','Ankunft');if(ok)S.money-=g.t;return ok}
+ return false;
+}
+async function fanEv(g){
+ const i=await ask('Erkannt!',`<p>Ein paar Heimfans haben den Aufnäher von <b>${esc(S.club)}</b> an dir entdeckt. Die beiden Vereine sind seit Jahrzehnten verfeindet. Sie kommen näher.</p>`,[
+  {t:'Schal unter die Jacke',s:'Solide Chance',alt:true},
+  {t:'Freundlich nicken, Klobasa essen',s:'Wirkt manchmal entwaffnend',alt:true},
+  {t:'Heimgesänge mitsingen',s:'Riskant, aber legendär',alt:true},
+  {t:'Selbst gehen und Ordner fragen, ob du bleiben darfst',s:'Hängt vom Hopper-Ruf ab',alt:true}],'Im Stadion');
+ const ch=[.6,.45,.2,.25+S.rep/200][i];
+ const ok=rnd()<ch;
+ if(i===1){S.klob++;belly(1.5)}
+ if(ok){
+  if(i===2){S.xp+=50;S.rep=cl(S.rep+6)}
+  await info('Durchgekommen',i===2?'<p>Die Heimkurve feiert dich. Jemand schenkt dir einen Schal. +50 XP Hopper-Ehre.</p>':'<p>Die Gruppe zieht weiter. Du atmest durch und schaust weiter Fußball.</p>','Weiter','Im Stadion');
+  if(i===2)S.souv['Schal']=(S.souv['Schal']||0)+1;
+ }else await info('Rausgeworfen','<p>Zwei Ordner und ein sehr großer Herr begleiten dich zum Ausgang. Nach 15 Minuten ist das Spiel für dich vorbei. Der Ground zählt nicht.</p>','Mist.','Im Stadion');
+ return ok;
+}
+
+/* =============== MINISPIEL: ANSCHLUSS-SPRINT =============== */
+function sprint(){
+ return new Promise(res=>{
+  const zw=Math.min(34,18+S.lvl*.8),zs=10+rnd()*(80-zw);
+  $('modCard').innerHTML=`<span class="kind">Anschluss</span><h2>Sprint zum Anschlusszug!</h2><p>Drei Minuten Umstieg, Gleis 1 nach Gleis 14. Tippe, wenn der Marker im grünen Bereich ist. 2 von 3 Treffern reichen.</p><div class="dots" id="dots"><i></i><i></i><i></i></div><div class="sprint"><div class="zone" style="left:${zs}%;width:${zw}%"></div><div class="mk" id="mk"></div></div><button class="btn" id="spB" style="width:100%;font-size:20px">Jetzt!</button>`;
+  $('mod').hidden=false;
+  let p=0,dir=1,hits=0,tries=0,run=true,last=performance.now();const sp=95+rnd()*40;
+  const loop=n=>{if(!run)return;const dt=(n-last)/1000;last=n;p+=dir*sp*dt;if(p>100){p=100;dir=-1}if(p<0){p=0;dir=1}$('mk').style.left=p+'%';requestAnimationFrame(loop)};
+  requestAnimationFrame(loop);
+  $('spB').onclick=async()=>{
+   const ok=p>=zs&&p<=zs+zw;if(ok)hits++;
+   $('dots').children[tries].style.background=ok?'#2fbf71':'#ff5a36';tries++;
+   if(hits>=2||tries-hits>=2){run=false;$('spB').disabled=true;await sleep(500);$('mod').hidden=true;res(hits>=2)}
+  };
+ });
+}
+
+/* =============== MINISPIEL: HALBZEIT-IMBISS =============== */
+function minigame(){
+ return new Promise(res=>{
+  const cv=$('cv'),x=cv.getContext('2d'),W=320,H=420,dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  $('mg').hidden=false;
+  let px=W/2,items=[],t=0,spawn=0,k=0,b=0,hit=0,flash=0,last=performance.now(),run=true;
+  const DUR=15;
+  const mv=e=>{const r=cv.getBoundingClientRect();px=cl((e.clientX-r.left)/r.width*W,30,W-30)};
+  cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);mv(e)};cv.onpointermove=mv;
+  const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+  function draw(){
+   const sky=x.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#081c13');sky.addColorStop(1,'#123f2b');x.fillStyle=sky;x.fillRect(0,0,W,H);
+   for(let i=0;i<4;i++){x.fillStyle=i%2?'#24476f':'#1d3a5f';x.fillRect(0,20+i*22,W,22);for(let j=0;j<20;j++){x.fillStyle=(i+j)%3?'#c8332b':'#ffd84d';x.beginPath();x.arc(8+j*16+(i%2)*8,28+i*22+Math.sin(t*8+j)*1.5,5,0,7);x.fill()}}
+   x.fillStyle='#fff8c9';[40,280].forEach(lx=>{x.globalAlpha=.2;x.beginPath();x.moveTo(lx-8,0);x.lineTo(lx-60,H);x.lineTo(lx+60,H);x.lineTo(lx+8,0);x.fill();x.globalAlpha=1});
+   x.fillStyle='#1f6b43';x.fillRect(0,H-46,W,46);
+   items.forEach(it=>{x.save();x.translate(it.x,it.y);x.rotate(it.a);
+    if(it.t==='k'||it.t==='g'){x.fillStyle=it.t==='g'?'#ffd84d':'#8b4513';rr(-20,-7,40,14,7);x.fill();x.strokeStyle=it.t==='g'?'#fff':'#e3b505';x.lineWidth=2.5;x.beginPath();x.moveTo(-14,0);for(let i=-8;i<=14;i+=6)x.lineTo(i,((i+14)/6|0)%2?-3:3);x.stroke()}
+    else if(it.t==='b'){x.fillStyle='#ffc531';x.beginPath();x.moveTo(-11,-12);x.lineTo(11,-12);x.lineTo(9,14);x.lineTo(-9,14);x.fill();x.fillStyle='#fff';x.beginPath();x.ellipse(0,-13,13,6,0,0,7);x.fill()}
+    else{x.fillStyle='#e8e8e8';x.beginPath();x.moveTo(-10,-12);x.lineTo(10,-12);x.lineTo(7,12);x.lineTo(-7,12);x.fill();x.fillStyle='#ff5a36';x.fillRect(-9,-4,18,6)}
+    x.restore()});
+   x.fillStyle=flash>0?'#ff5a36':S.c1;x.beginPath();x.ellipse(px,H-18,30+S.belly*.1,22,0,0,7);x.fill();
+   x.fillStyle='#f2c48d';x.beginPath();x.arc(px,H-50,16,0,7);x.fill();
+   x.fillStyle='#222';x.beginPath();x.arc(px-5,H-53,2,0,7);x.arc(px+5,H-53,2,0,7);x.fill();
+   x.strokeStyle='#7a2e1a';x.lineWidth=2.5;x.beginPath();x.arc(px,H-50,7,.2,Math.PI-.2);x.stroke();
+   x.fillStyle='#d9c7a0';x.fillRect(px-30,H-72,60,8);
+   x.fillStyle='#f4f1e6';x.font='800 15px Rubik,sans-serif';x.fillText('Klobasa '+k+'   Bier '+b,10,130);
+  }
+  function step(now){
+   if(!run)return;
+   const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;spawn-=dt;flash-=dt;
+   if(spawn<=0){spawn=Math.max(.26,.6-t*.022);const r=rnd();items.push({x:20+rnd()*(W-40),y:-20,vy:130+t*9+rnd()*60,t:r<.06?'g':r<.42?'k':r<.72?'b':'c',a:0,va:(rnd()-.5)*4})}
+   items.forEach(it=>{const py=it.y;it.y+=it.vy*dt;it.a+=it.va*dt;if(!it.d&&py<=H-62&&it.y>=H-82&&Math.abs(it.x-px)<38){it.d=1;if(it.t==='k')k++;else if(it.t==='g')k+=3;else if(it.t==='b')b++;else{hit++;flash=.3}}});
+   items=items.filter(it=>!it.d&&it.y<H+30);
+   draw();
+   $('mgHud').textContent=Math.max(0,Math.ceil(DUR-t))+' s · '+hit+'/3 Becher';
+   if(t>=DUR||hit>=3){run=false;setTimeout(()=>{$('mg').hidden=true;res({k,b,hit})},450);return}
+   requestAnimationFrame(step);
+  }
+  requestAnimationFrame(n=>{last=n;step(n)});
+ });
+}
+
+/* =============== START & ENDE =============== */
+async function setup(){
+ let col=0;
+ const draw=()=>{
+  $('modCard').innerHTML=`<div class="splash">${LOGO('sl',150)}<div class="wm">Hopper<span>Life</span></div><svg class="wurst" viewBox="0 0 372 26" aria-hidden="true"><rect x="2" y="3" width="368" height="20" rx="10" fill="#8b4513"/><path d="M22 13 l9 -5 9 5 9 -5 9 5 9 -5 9 5 9 -5 9 5 9 -5 9 5 9 -5 9 5 9 -5 9 5 9 -5 9 5 9 -5 9 5 9 -5 9 5 9 -5 9 5 9 -5 9 5 9 -5 9 5 9 -5 9 5 9 -5 9 5 9 -5 9 5 9 -5 9 5 9 -5 9 5" stroke="#ffd84d" stroke-width="3" fill="none"/></svg><div class="slog">Groundhopping. <b>Bierbauch inklusive.</b></div></div><p>Du bist Level 0. Groundhopping kennst du bisher nur aus der Futbology-App. Das ändert sich jetzt.</p>
+  <label class="fld"><span class="small">Dein Name</span><input id="inName" maxlength="18" value="${esc(S.name||'')}" placeholder="z. B. Kalle"></label>
+  <label class="fld"><span class="small">Dein Herzensverein</span><input id="inClub" maxlength="22" value="${esc(S.club||'')}" placeholder="z. B. FC Hopperstadt"></label>
+  <p class="small" style="margin:10px 0 6px">Vereinsfarben</p>
+  <div class="cols">${COLS.map(([n,a,b],i)=>`<button data-c="${i}" class="${i===col?'on':''}" style="background:linear-gradient(135deg,${a} 50%,${b} 50%);color:${i===2?'#ffd200':'#fff'};text-shadow:0 1px 2px #000">${n}</button>`).join('')}</div>
+  <div class="ch"><button class="btn" id="goS">Los geht's</button></div>`;
+  $('modCard').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.name=$('inName').value;S.club=$('inClub').value;col=+b.dataset.c;draw()});
+  $('goS').onclick=()=>{S.name=$('inName').value.trim()||'Hopper';S.club=$('inClub').value.trim()||'FC Hopperstadt';[,S.c1,S.c2]=COLS[col];S.setup=true;$('mod').hidden=true;save();render()};
+ };
+ $('mod').hidden=false;draw();
+}
+async function win(){
+ render();
+ await info('Ultimativer Groundhopper','<div class="ava" style="max-width:220px;margin:0 auto 10px">'+avatar('w')+'</div><p>Vom Level-0-Futbology-User zur Legende: '+nG()+' Grounds, '+cset().size+' Länderpunkte, '+Math.round(S.belly)+' % Bierbauch und Klobasa-Reste, die nie wieder ganz abgehen.</p><p class="small">'+S.day+' Tage, '+Math.round(S.km).toLocaleString('de-DE')+' km, '+S.fails+' Ausfälle, '+S.kicks+' Rauswürfe.</p>','Weiterhoppen','Geschafft');
+}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};
+function show(v){document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!==v);document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));scrollTo(0,0)}
+$('filt').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;renderTravel()}};
+$('gList').onclick=e=>{const b=e.target.closest('[data-g]');if(b)plan(G.find(g=>g.id===b.dataset.g))};
+$('pList').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=P.find(q=>q.id===b.dataset.p);if(S.money>=p.c){S.money-=p.c;S.perks.push(p.id);if(p.id==='sonne')S.rep=cl(S.rep+10);toast(p.n+' gekauft');save();render()}};
+$('cList').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=C.find(q=>q.id===b.dataset.c);if(S.money>=c.c){S.money-=c.c;c.f();toast(c.n+'!');checkAch();save();render()}};
+$('bWork').onclick=()=>{if(S.energy<25)return;S.money+=wage();S.energy-=25;S.day++;checkAch();save();render()};
+$('bWurst').onclick=()=>{if(S.energy<15)return;S.money+=Math.round(wage()*.6);S.energy-=15;S.day++;S.klob+=2;belly(1.5);checkAch();save();render()};
+$('bSleep').onclick=()=>{S.energy=100;S.day++;save();render()};
+$('bGo').onclick=()=>{filter='open';show('vTravel');renderTravel()};
+$('bReset').onclick=async()=>{const i=await ask('Neu anfangen?','<p>Dein Hopper, alle Grounds, Erfolge und das Groundbook werden gelöscht.</p>',[{t:'Ja, zurück zu Level 0'},{t:'Abbrechen',alt:true}]);if(i===0){S=fresh();save();render();show('vHome');setup()}};
+
+function start(d){
+ S=Object.assign(fresh(),(d&&d.s)||load()||{});
+ window.claude?.hot?.snapshot?.(()=>({s:S}));
+ render();
+ if(!S.setup)setup();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
